@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>SambungAyat — Game Puzzle Sambung Ayat Juz 30</title>
+  <meta name="description" content="Game Puzzle Sambung Ayat Interaktif Juz 30 untuk anak SD/MI dan SMP/MTs dengan audio murottal Syaikh Mishary Rashid Alafasy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+</head>
+<body data-font-size="large">
+  <!-- Dekorasi Latar Belakang Kartun Colorful -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sun-orb"></div>
+    <svg class="cloud cloud-1" viewBox="0 0 180 80" fill="none">
+      <path d="M35 68h108c16 0 28-11 28-25 0-13-10-24-24-25C143 8 131 0 116 0c-13 0-24 7-30 17-4-2-9-4-15-4-15 0-27 11-28 25-12 2-21 11-21 22 0 5 6 8 13 8z" fill="white" fill-opacity="0.9"/>
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 180 80" fill="none">
+      <path d="M35 68h108c16 0 28-11 28-25 0-13-10-24-24-25C143 8 131 0 116 0c-13 0-24 7-30 17-4-2-9-4-15-4-15 0-27 11-28 25-12 2-21 11-21 22 0 5 6 8 13 8z" fill="white" fill-opacity="0.8"/>
+    </svg>
+    <svg class="mosque-hills" viewBox="0 0 1440 220" preserveAspectRatio="none">
+      <path d="M0 165 Q360 110 720 155 T1440 140 L1440 220 L0 220 Z" fill="#86EFAC" fill-opacity="0.55"/>
+      <path d="M0 185 Q420 135 860 175 T1440 165 L1440 220 L0 220 Z" fill="#4ADE80" fill-opacity="0.45"/>
+      <!-- Kubah Masjid Kartun Lembut di Sisi Kiri & Kanan -->
+      <g fill="#34D399" fill-opacity="0.45">
+        <path d="M90 180 C90 125 145 110 145 92 C145 110 200 125 200 180 Z"/>
+        <rect x="65" y="120" width="16" height="65" rx="6"/>
+        <circle cx="73" cy="116" r="10"/>
+        <rect x="208" y="120" width="16" height="65" rx="6"/>
+        <circle cx="216" cy="116" r="10"/>
+      </g>
+      <g fill="#60A5FA" fill-opacity="0.35">
+        <path d="M1210 185 C1210 130 1265 115 1265 95 C1265 115 1320 130 1320 185 Z"/>
+        <rect x="1330" y="125" width="16" height="65" rx="6"/>
+        <circle cx="1338" cy="120" r="10"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Bilah Atas Global -->
+  <header class="topbar" id="global-topbar">
+    <button class="brand-chip" id="btn-brand-home" type="button" aria-label="Kembali ke Menu Utama">
+      <span class="brand-icon" aria-hidden="true">🌙</span>
+      <span class="brand-text">Sambung<strong>Ayat</strong></span>
+    </button>
+
+    <div class="topbar-actions">
+      <button class="player-pill" id="btn-edit-name" type="button" title="Ubah Nama Pemain">
+        <span class="player-avatar" id="topbar-avatar" aria-hidden="true">🧒</span>
+        <span class="player-name" id="topbar-player-name">Sahabat Qur'an</span>
+        <span class="edit-pencil" aria-hidden="true">✏️</span>
+      </button>
+
+      <div class="star-pill" title="Total Bintang Juz 30">
+        <span aria-hidden="true">⭐</span>
+        <span id="topbar-total-stars">0</span>
+      </div>
+
+      <button class="icon-btn btn-yellow" id="btn-open-leaderboard" type="button" title="Papan Juara" aria-label="Papan Juara">🏆</button>
+      <button class="icon-btn btn-purple" id="btn-open-settings" type="button" title="Pengaturan" aria-label="Pengaturan">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <main class="app-shell">
+    <!-- Loading Screen Awal -->
+    <section class="screen active" id="screen-loading" aria-live="polite">
+      <div class="loading-card cartoon-card">
+        <div class="mascot-wrap bounce-slow" aria-hidden="true">
+          <svg class="mascot-svg" viewBox="0 0 180 180">
+            <circle cx="90" cy="95" r="72" fill="#FEF08A" stroke="#F59E0B" stroke-width="6"/>
+            <path d="M38 82 C38 42 142 42 142 82 Z" fill="#10B981" stroke="#047857" stroke-width="5"/>
+            <rect x="34" y="75" width="112" height="16" rx="8" fill="#34D399" stroke="#047857" stroke-width="4"/>
+            <circle cx="90" cy="108" r="46" fill="#FDE68A" stroke="#D97706" stroke-width="4"/>
+            <circle cx="72" cy="104" r="7" fill="#1E293B"/>
+            <circle cx="74" cy="101" r="2.5" fill="white"/>
+            <circle cx="108" cy="104" r="7" fill="#1E293B"/>
+            <circle cx="110" cy="101" r="2.5" fill="white"/>
+            <ellipse cx="60" cy="116" rx="8" ry="5" fill="#FB7185" fill-opacity="0.5"/>
+            <ellipse cx="120" cy="116" rx="8" ry="5" fill="#FB7185" fill-opacity="0.5"/>
+            <path d="M74 122 Q90 137 106 122" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+            <text x="90" y="69" text-anchor="middle" font-size="20" fill="#FEF08A">★</text>
+          </svg>
+        </div>
+        <h1 class="loading-title">SambungAyat</h1>
+        <p class="loading-sub" id="loading-status">Menyiapkan 37 Surah Juz 30...</p>
+        <div class="loading-bar"><div class="loading-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 1: MENU UTAMA (TANPA LOGIN, LANGSUNG START) -->
+    <section class="screen" id="screen-home">
+      <div class="hero-card cartoon-card">
+        <div class="hero-grid">
+          <div class="hero-mascot-col">
+            <div class="mascot-bubble" id="home-mascot-bubble">Assalamu'alaikum! Yuk sambung ayat Juz 30! 🌟</div>
+            <div class="mascot-stage float-gentle" aria-hidden="true">
+              <svg class="mascot-hero-svg" viewBox="0 0 220 220">
+                <!-- Bintang dekoratif -->
+                <circle cx="32" cy="48" r="9" fill="#FBBF24"/>
+                <circle cx="188" cy="42" r="7" fill="#F472B6"/>
+                <circle cx="195" cy="150" r="10" fill="#38BDF8"/>
+                <!-- Badan baju koko colorful -->
+                <path d="M52 195 C55 152 165 152 168 195 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="5"/>
+                <path d="M96 155 L110 175 L124 155" fill="#FEF08A" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+                <!-- Kepala & Peci Kartun -->
+                <circle cx="110" cy="110" r="54" fill="#FDE68A" stroke="#D97706" stroke-width="5"/>
+                <path d="M56 85 C58 35 162 35 164 85 Z" fill="#10B981" stroke="#047857" stroke-width="5"/>
+                <rect x="52" y="76" width="116" height="18" rx="9" fill="#34D399" stroke="#047857" stroke-width="4"/>
+                <path d="M110 47 L114 58 L125 58 L116 64 L119 74 L110 68 L101 74 L104 64 L95 58 L106 58 Z" fill="#FDE047"/>
+                <!-- Wajah ceria -->
+                <circle cx="90" cy="110" r="8" fill="#1E293B"/>
+                <circle cx="93" cy="107" r="3" fill="white"/>
+                <circle cx="130" cy="110" r="8" fill="#1E293B"/>
+                <circle cx="133" cy="107" r="3" fill="white"/>
+                <ellipse cx="75" cy="123" rx="9" ry="5.5" fill="#FB7185" fill-opacity="0.55"/>
+                <ellipse cx="145" cy="123" rx="9" ry="5.5" fill="#FB7185" fill-opacity="0.55"/>
+                <path d="M92 128 Q110 147 128 128" fill="none" stroke="#92400E" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Buku Mushaf kecil di tangan -->
+                <rect x="74" y="166" width="72" height="42" rx="8" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
+                <rect x="80" y="171" width="28" height="32" rx="4" fill="#FFFBEB"/>
+                <rect x="112" y="171" width="28" height="32" rx="4" fill="#FFFBEB"/>
+                <line x1="110" y1="168" x2="110" y2="206" stroke="#B45309" stroke-width="4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="hero-content-col">
+            <span class="badge-pill badge-sky">✨ Juz 30 • 37 Surah • Audio Mishary Alafasy</span>
+            <h1 class="hero-title">Game Puzzle<br><span class="title-accent">Sambung Ayat</span></h1>
+            <p class="hero-desc">
+              Susun potongan ayat Al-Qur'an dari <strong>kanan ke kiri</strong>, dengarkan murottal merdu, kumpulkan bintang, dan jadilah Juara Hafalan!
+            </p>
+
+            <div class="hero-cta-group">
+              <button class="btn-cartoon btn-green btn-xl" id="btn-start-play" type="button">
+                <span class="btn-ico">🚀</span>
+                <span>Mulai Bermain!</span>
+              </button>
+              <button class="btn-cartoon btn-purple btn-lg" id="btn-open-multiplayer" type="button">
+                <span class="btn-ico">👥</span>
+                <span>Multiplayer</span>
+              </button>
+              <button class="btn-cartoon btn-orange btn-lg" id="btn-quick-play" type="button">
+                <span class="btn-ico">⚡</span>
+                <span>Acak Cepat</span>
+              </button>
+            </div>
+
+            <div class="home-mini-stats">
+              <div class="mini-stat-box stat-yellow">
+                <span class="mini-stat-val" id="home-stars">0 / 333</span>
+                <span class="mini-stat-lbl">⭐ Bintang</span>
+              </div>
+              <div class="mini-stat-box stat-green">
+                <span class="mini-stat-val" id="home-surahs-done">0 / 37</span>
+                <span class="mini-stat-lbl">📖 Surah Selesai</span>
+              </div>
+              <div class="mini-stat-box stat-purple">
+                <span class="mini-stat-val" id="home-best-score">0</span>
+                <span class="mini-stat-lbl">🏆 Skor Tertinggi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tombol Menu Bawah Cepat -->
+      <div class="quick-nav-grid">
+        <button class="nav-tile tile-blue" id="btn-home-progress" type="button">
+          <span class="tile-emoji">📊</span>
+          <span class="tile-title">Progres Hafalan</span>
+          <span class="tile-sub">Lihat bintang 37 surah</span>
+        </button>
+        <button class="nav-tile tile-yellow" id="btn-home-leaderboard" type="button">
+          <span class="tile-emoji">🏆</span>
+          <span class="tile-title">Papan Juara</span>
+          <span class="tile-sub">Skor terbaik pemain</span>
+        </button>
+        <button class="nav-tile tile-pink" id="btn-home-howto" type="button">
+          <span class="tile-emoji">💡</span>
+          <span class="tile-title">Cara Bermain</span>
+          <span class="tile-sub">Panduan cepat RTL</span>
+        </button>
+        <button class="nav-tile tile-purple" id="btn-home-settings" type="button">
+          <span class="tile-emoji">⚙️</span>
+          <span class="tile-title">Pengaturan</span>
+          <span class="tile-sub">Audio & ukuran huruf</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PILIH SURAH JUZ 30 -->
+    <section class="screen" id="screen-surahs">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-surah-back" type="button">⬅️ Menu</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">Pilih Surah Juz 30</h2>
+          <p class="screen-sub">37 Surah • Pilih surah yang ingin kamu latih</p>
+        </div>
+      </div>
+
+      <div class="filter-bar cartoon-card">
+        <div class="search-wrap">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="surah-search-input" class="search-input" placeholder="Cari surah (misal: Al-Ikhlas, An-Naba, Al-Falaq)..." autocomplete="off" />
+        </div>
+        <div class="sort-pills">
+          <button class="pill-toggle active" id="btn-sort-short" type="button">An-Nas ➔ An-Naba'</button>
+          <button class="pill-toggle" id="btn-sort-mushaf" type="button">An-Naba' ➔ An-Nas</button>
+        </div>
+      </div>
+
+      <div class="surah-grid" id="surah-grid"></div>
+    </section>
+
+    <!-- SCREEN 3: PILIH LEVEL -->
+    <section class="screen" id="screen-levels">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-level-back" type="button">⬅️ Pilih Surah</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title" id="level-surah-title">QS. Al-Ikhlas</h2>
+          <p class="screen-sub" id="level-surah-meta">Memurnikan Keesaan Allah • 4 Ayat</p>
+        </div>
+      </div>
+
+      <div class="surah-banner cartoon-card">
+        <div class="surah-banner-ar arabic-text" dir="rtl" lang="ar" id="level-surah-arab">سُورَةُ الإِخْلَاصِ</div>
+        <div class="surah-banner-badges">
+          <span class="badge-pill badge-green" id="level-surah-number">Surah ke-112</span>
+          <span class="badge-pill badge-yellow" id="level-surah-stars">⭐ 0 / 9 Bintang</span>
+          <span class="badge-pill badge-sky" id="level-surah-type">Makkiyah</span>
+        </div>
+      </div>
+
+      <div class="level-grid" id="level-grid"></div>
+    </section>
+
+    <!-- SCREEN 4: LAYAR PUZZLE (INTI PERMAINAN) -->
+    <section class="screen" id="screen-puzzle">
+      <!-- Live Scoreboard Strip (Muncul hanya pada Mode Multiplayer) -->
+      <div class="mp-live-bar cartoon-card" id="mp-live-bar" hidden></div>
+
+      <!-- Header Puzzle -->
+      <div class="puzzle-hud cartoon-card">
+        <div class="hud-left">
+          <button class="btn-cartoon btn-white btn-xs" id="btn-puzzle-exit" type="button" title="Keluar Sesi">✖️</button>
+          <div class="hud-surah-info">
+            <div class="hud-surah-name" id="hud-surah-name">Al-Ikhlas</div>
+            <div class="hud-ayah-badge">
+              <span id="hud-level-badge" class="mini-badge">Mudah</span>
+              <span id="hud-question-num">Soal 1/4</span>
+              <span id="hud-ayah-label">Ayat 1</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-chip chip-score" title="Skor Sesi">
+            <span>🌟</span>
+            <strong id="hud-score">0</strong>
+          </div>
+          <div class="hud-chip chip-timer" id="hud-timer-box" title="Sisa Waktu">
+            <span>⏱️</span>
+            <strong id="hud-timer">01:30</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Bar Soal -->
+      <div class="puzzle-progress-track" aria-hidden="true">
+        <div class="puzzle-progress-fill" id="puzzle-progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <!-- Area Bantuan, Audio Mishary Alafasy & Terjemahan -->
+      <div class="puzzle-tools-card cartoon-card">
+        <div class="tools-row">
+          <button class="btn-cartoon btn-sky btn-sm" id="btn-play-audio" type="button">
+            <span id="audio-btn-icon">🔊</span>
+            <span id="audio-btn-label">Dengar Murottal</span>
+          </button>
+
+          <button class="btn-cartoon btn-yellow btn-sm" id="btn-use-hint" type="button">
+            <span>💡</span>
+            <span>Petunjuk (<span id="hint-remaining">3</span>)</span>
+          </button>
+
+          <button class="btn-cartoon btn-purple btn-sm" id="btn-toggle-trans" type="button" style="display:none;">
+            <span>📖</span>
+            <span>Lihat Arti</span>
+          </button>
+        </div>
+
+        <div class="audio-credit-line">
+          <span>🎙️ Qari: <strong>Syaikh Mishary Rashid Alafasy</strong></span>
+          <span id="hud-attempts-info" class="attempts-pill"></span>
+        </div>
+
+        <div class="translation-box" id="puzzle-translation-box">
+          <span class="trans-label">Terjemahan:</span>
+          <p class="trans-text" id="puzzle-translation-text">...</p>
+        </div>
+      </div>
+
+      <!-- AREA JAWABAN (RTL: KANAN KE KIRI) -->
+      <div class="answer-board cartoon-card">
+        <div class="board-header">
+          <span class="board-title">🧩 Area Jawaban</span>
+          <span class="rtl-guide-pill">⬅️ Susun dari <strong>KANAN</strong> ke <strong>KIRI</strong></span>
+        </div>
+        <div class="answer-slots-rtl" id="answer-slots" dir="rtl" lang="ar" aria-label="Area slot jawaban dari kanan ke kiri"></div>
+      </div>
+
+      <!-- BANK POTONGAN AYAT -->
+      <div class="bank-board cartoon-card">
+        <div class="board-header">
+          <span class="board-title">🎴 Potongan Ayat (Seret atau Ketuk!)</span>
+          <button class="btn-link-reset" id="btn-reset-slots" type="button">🔄 Kosongkan Slot</button>
+        </div>
+        <div class="pieces-bank-rtl" id="pieces-bank" dir="rtl" lang="ar" aria-label="Bank potongan ayat acak"></div>
+      </div>
+
+      <!-- Umpan Balik Inline -->
+      <div class="feedback-banner" id="puzzle-feedback" role="status" aria-live="polite" hidden></div>
+
+      <!-- Tombol Aksi Bawah -->
+      <div class="puzzle-footer-actions">
+        <button class="btn-cartoon btn-green btn-xl full-width" id="btn-check-answer" type="button">
+          <span>✅</span>
+          <span>Periksa Jawaban</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: HASIL PERMAINAN -->
+    <section class="screen" id="screen-result">
+      <div class="result-card cartoon-card">
+        <div class="result-stars" id="result-stars" aria-label="Perolehan bintang">
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+          <span class="big-star">⭐</span>
+        </div>
+
+        <h2 class="result-title" id="result-title">MasyaAllah, Hebat Sekali!</h2>
+        <p class="result-sub" id="result-sub">Kamu menyelesaikan QS. Al-Ikhlas (Level Mudah)</p>
+
+        <div class="result-score-badge">
+          <span class="score-caption">TOTAL SKOR</span>
+          <span class="score-big-number" id="result-score">0</span>
+        </div>
+
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <span class="res-stat-val" id="res-accuracy">100%</span>
+            <span class="res-stat-lbl">Ketepatan</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-stat-val" id="res-duration">00:25</span>
+            <span class="res-stat-lbl">Waktu</span>
+          </div>
+          <div class="res-stat">
+            <span class="res-stat-val" id="res-hints">0</span>
+            <span class="res-stat-lbl">Petunjuk</span>
+          </div>
+        </div>
+
+        <div class="unlock-notice" id="result-unlock-notice" hidden></div>
+
+        <div class="result-review-box" id="result-review-box" hidden>
+          <h3>📖 Yuk Muraja'ah Ayat yang Tadi Sempat Keliru:</h3>
+          <div id="result-review-list"></div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-cartoon btn-green btn-lg" id="btn-result-next" type="button">
+            <span>🚀</span>
+            <span id="btn-result-next-text">Level Berikutnya</span>
+          </button>
+          <button class="btn-cartoon btn-sky btn-lg" id="btn-result-replay" type="button">
+            <span>🔄</span>
+            <span>Main Lagi</span>
+          </button>
+          <button class="btn-cartoon btn-yellow btn-md" id="btn-result-leaderboard" type="button">
+            <span>🏆</span>
+            <span>Lihat Papan Juara</span>
+          </button>
+          <button class="btn-cartoon btn-white btn-md" id="btn-result-surahs" type="button">
+            <span>📖</span>
+            <span>Pilih Surah Lain</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: PROGRES HAFALAN -->
+    <section class="screen" id="screen-progress">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-progress-back" type="button">⬅️ Menu</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">Progres Juz 30</h2>
+          <p class="screen-sub">Pantau perkembangan hafalan seluruh 37 surah</p>
+        </div>
+      </div>
+
+      <div class="progress-summary cartoon-card">
+        <div class="prog-ring-row">
+          <div>
+            <div class="prog-big-label">Pencapaian Juz 30</div>
+            <div class="prog-big-num" id="prog-percent">0%</div>
+            <p class="prog-detail" id="prog-detail-text">0 dari 37 surah telah lulus minimal level Mudah</p>
+          </div>
+          <div class="prog-star-counter">
+            <span class="prog-star-ico">⭐</span>
+            <span id="prog-stars-total">0 / 333</span>
+          </div>
+        </div>
+        <div class="big-progress-track">
+          <div class="big-progress-fill" id="prog-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="progress-list" id="progress-list"></div>
+    </section>
+
+    <!-- SCREEN 7: LEADERBOARD / PAPAN JUARA -->
+    <section class="screen" id="screen-leaderboard">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-lb-back" type="button">⬅️ Kembali</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">🏆 Papan Juara</h2>
+          <p class="screen-sub">Skor tertinggi pemain di perangkat ini (bisa main bergantian bersama teman/keluarga!)</p>
+        </div>
+      </div>
+
+      <div class="cartoon-card lb-card">
+        <div class="lb-filter-row">
+          <button class="pill-toggle active" data-lb-filter="all" type="button">Semua Level</button>
+          <button class="pill-toggle" data-lb-filter="mudah" type="button">Mudah</button>
+          <button class="pill-toggle" data-lb-filter="lumayan" type="button">Lumayan</button>
+          <button class="pill-toggle" data-lb-filter="sulit_banget" type="button">Sulit Banget</button>
+        </div>
+
+        <div class="lb-table-wrap" id="leaderboard-list"></div>
+
+        <div class="lb-footer">
+          <button class="btn-cartoon btn-sky btn-sm" id="btn-copy-score" type="button">📋 Salin Rekor Terbaik</button>
+          <button class="btn-cartoon btn-white btn-sm" id="btn-clear-lb" type="button">🗑️ Bersihkan Papan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: PENGATURAN -->
+    <section class="screen" id="screen-settings">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-settings-back" type="button">⬅️ Kembali</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">⚙️ Pengaturan</h2>
+          <p class="screen-sub">Sesuaikan kenyamanan belajar & tampilan teks Arab</p>
+        </div>
+      </div>
+
+      <div class="settings-stack">
+        <div class="cartoon-card setting-group">
+          <h3>🔊 Suara & Audio</h3>
+          <label class="setting-row">
+            <div>
+              <strong>Audio Murottal (Mishary Rashid Alafasy)</strong>
+              <small>Putar bacaan ayat otomatis setelah jawaban benar</small>
+            </div>
+            <input type="checkbox" class="toggle-switch" id="set-murottal" checked />
+          </label>
+          <label class="setting-row">
+            <div>
+              <strong>Efek Suara Kartun (SFX)</strong>
+              <small>Suara klik kartu, jawaban benar, dan bintang</small>
+            </div>
+            <input type="checkbox" class="toggle-switch" id="set-sfx" checked />
+          </label>
+        </div>
+
+        <div class="cartoon-card setting-group">
+          <h3>🔤 Tampilan Teks Arab & Bantuan</h3>
+          <div class="setting-row vertical">
+            <div>
+              <strong>Ukuran Huruf Arab</strong>
+              <small>Atur ukuran agar harakat mudah dibaca di HP/tablet</small>
+            </div>
+            <div class="size-selector" id="font-size-selector">
+              <button type="button" class="pill-toggle" data-size="normal">Normal</button>
+              <button type="button" class="pill-toggle active" data-size="large">Besar</button>
+              <button type="button" class="pill-toggle" data-size="xlarge">Sangat Besar</button>
+            </div>
+            <div class="arabic-preview arabic-text" dir="rtl" lang="ar">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+          </div>
+
+          <label class="setting-row">
+            <div>
+              <strong>Tampilkan Terjemahan di Level Mudah</strong>
+              <small>Membantu memahami arti ayat saat menyusun potongan</small>
+            </div>
+            <input type="checkbox" class="toggle-switch" id="set-translation" checked />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <strong>Timer Hitung Mundur</strong>
+              <small>Aktifkan batas waktu per soal untuk tantangan & bonus kecepatan</small>
+            </div>
+            <input type="checkbox" class="toggle-switch" id="set-timer" checked />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <strong>Mode Guru (Buka Semua Level)</strong>
+              <small>Membuka langsung level Lumayan & Sulit Banget untuk latihan kelas</small>
+            </div>
+            <input type="checkbox" class="toggle-switch" id="set-unlock-all" />
+          </label>
+        </div>
+
+        <div class="cartoon-card setting-group">
+          <h3>📚 Sumber Rujukan Al-Qur'an & Audio</h3>
+          <ul class="source-list">
+            <li><strong>Teks Arab:</strong> Tanzil Uthmani terverifikasi (via AlQuran.cloud API — <code>quran-uthmani</code>), telah diverifikasi <em>round-trip</em> 100% pada 37 surah (564 ayat) Juz 30.</li>
+            <li><strong>Terjemahan:</strong> Terjemahan Bahasa Indonesia Kementerian Agama RI (<code>id.indonesian</code>).</li>
+            <li><strong>Audio Murottal:</strong> Syaikh Mishary Rashid Alafasy (Islamic Network CDN &amp; EveryAyah 128kbps).</li>
+          </ul>
+          <p class="source-note">Catatan: Teks Al-Qur'an diimpor langsung dari sumber resmi dan tidak ditulis atau diubah oleh AI generatif.</p>
+        </div>
+
+        <div class="cartoon-card setting-group">
+          <h3>📜 Lisensi Pemakaian (Gratis untuk Pendidikan)</h3>
+          <p class="source-note" style="margin-bottom:10px;">
+            🎓 <strong>Gratis 100% untuk Pendidikan (Non-Komersial)</strong>
+          </p>
+          <ul class="source-list">
+            <li>Bebas digunakan dan dibagikan secara <strong>gratis</strong> untuk belajar-mengajar di SD/MI, SMP/MTs, TPQ/TPA, madrasah, pesantren, dan keluarga.</li>
+            <li>Wajib mencantumkan kredit <strong>Created By Santridev.com</strong> dan tidak diperjualbelikan tanpa izin tertulis.</li>
+            <li>Dilarang mengubah keutuhan teks Al-Qur'an dari sumber resmi terverifikasi.</li>
+          </ul>
+        </div>
+
+        <div class="cartoon-card setting-group danger-zone">
+          <h3>🧹 Data Lokal Perangkat</h3>
+          <button class="btn-cartoon btn-red btn-sm" id="btn-reset-progress" type="button">Reset Semua Progres & Bintang</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 9: HUB MULTIPLAYER (LOKAL 2-4 PEMAIN & ONLINE ROOM P2P) -->
+    <section class="screen" id="screen-mp-hub">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-mp-back" type="button">⬅️ Menu</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">👥 Mode Multiplayer</h2>
+          <p class="screen-sub">Adu cepat & teliti sambung ayat bersama teman, saudara, atau satu kelas!</p>
+        </div>
+      </div>
+
+      <!-- Tab Pilihan Jenis Multiplayer -->
+      <div class="mp-mode-tabs">
+        <button class="mp-tab active" id="tab-mp-local" type="button">
+          <span class="mp-tab-ico">🎮</span>
+          <div>
+            <strong>Duel 1 Perangkat</strong>
+            <small>2–4 pemain bergiliran (offline/kelas)</small>
+          </div>
+        </button>
+        <button class="mp-tab" id="tab-mp-online" type="button">
+          <span class="mp-tab-ico">🌐</span>
+          <div>
+            <strong>Duel Online (Room Kode)</strong>
+            <small>Main serentak beda HP/laptop (P2P)</small>
+          </div>
+        </button>
+      </div>
+
+      <!-- PANEL A: DUEL 1 PERANGKAT (2-4 PEMAIN) -->
+      <div class="mp-panel cartoon-card" id="panel-mp-local">
+        <div class="mp-section-block">
+          <label class="mp-label">1. Jumlah Pemain / Tim</label>
+          <div class="mp-count-row" id="mp-local-count-row">
+            <button type="button" class="pill-toggle active" data-pcount="2">2 Pemain</button>
+            <button type="button" class="pill-toggle" data-pcount="3">3 Pemain</button>
+            <button type="button" class="pill-toggle" data-pcount="4">4 Pemain</button>
+          </div>
+        </div>
+
+        <div class="mp-section-block">
+          <label class="mp-label">2. Nama & Avatar Pemain</label>
+          <div class="mp-players-form" id="mp-local-players-form"></div>
+        </div>
+
+        <div class="mp-section-block mp-select-grid">
+          <div>
+            <label class="mp-label" for="mp-local-surah">3. Pilih Surah Juz 30</label>
+            <select id="mp-local-surah" class="mp-select"></select>
+          </div>
+          <div>
+            <label class="mp-label" for="mp-local-level">4. Tingkat Kesulitan</label>
+            <select id="mp-local-level" class="mp-select">
+              <option value="mudah">🌱 Mudah (3–4 potongan • 90d/soal)</option>
+              <option value="lumayan">🌟 Lumayan (5–6 potongan • 60d/soal)</option>
+              <option value="sulit_banget">🔥 Sulit Banget (7–10 potongan • 40d/soal)</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-cartoon btn-green btn-xl full-width" id="btn-mp-local-start" type="button">
+          <span>🚀</span>
+          <span>Mulai Duel Sekarang!</span>
+        </button>
+      </div>
+
+      <!-- PANEL B: DUEL ONLINE ROOM (WEBRTC PEER-TO-PEER, TANPA SERVER) -->
+      <div class="mp-panel cartoon-card" id="panel-mp-online" hidden>
+        <!-- Tampilan Awal Online (Pilih Buat / Gabung Room) -->
+        <div id="mp-online-entry">
+          <div class="mp-online-info">
+            ✨ <strong>Main bareng beda HP / laptop!</strong> Cukup buat Room untuk dapat kode 5 huruf, bagikan ke teman (maks. 4 pemain), lalu susun ayat yang sama secara bersamaan!
+          </div>
+
+          <div class="mp-online-grid">
+            <div class="mp-online-box box-host">
+              <div class="mp-box-emoji">🏠</div>
+              <h3>Buat Room Baru</h3>
+              <p>Kamu jadi Host, memilih Surah &amp; Level, lalu mengundang teman dengan kode.</p>
+              <button class="btn-cartoon btn-green btn-lg full-width" id="btn-mp-create-room" type="button">🏠 Buat Room</button>
+            </div>
+
+            <div class="mp-online-box box-join">
+              <div class="mp-box-emoji">🚪</div>
+              <h3>Gabung Room Teman</h3>
+              <p>Masukkan kode 5 karakter dari Host untuk masuk ke lobi pertandingan.</p>
+              <input type="text" id="input-mp-room-code" class="room-code-input" maxlength="6" placeholder="CONTOH: A7K9P" autocomplete="off" />
+              <button class="btn-cartoon btn-sky btn-lg full-width" id="btn-mp-join-room" type="button">🚪 Gabung Room</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tampilan Lobi Online (Setelah Buat / Gabung Room) -->
+        <div id="mp-online-lobby" hidden>
+          <div class="lobby-code-banner">
+            <div>
+              <span class="lobby-code-lbl">KODE ROOM</span>
+              <div class="lobby-code-val" id="lobby-room-code">-----</div>
+            </div>
+            <div class="lobby-code-actions">
+              <button class="btn-cartoon btn-yellow btn-sm" id="btn-lobby-copy-code" type="button">📋 Salin Kode</button>
+              <button class="btn-cartoon btn-sky btn-sm" id="btn-lobby-copy-link" type="button">🔗 Salin Link</button>
+            </div>
+          </div>
+
+          <div class="lobby-status-pill" id="lobby-status-text">⏳ Menghubungkan ke jaringan P2P...</div>
+
+          <div class="mp-section-block">
+            <label class="mp-label">Pemain di Lobi (<span id="lobby-player-count">1</span>/4)</label>
+            <div class="lobby-players-list" id="lobby-players-list"></div>
+          </div>
+
+          <!-- Pengaturan Pertandingan (Hanya Host yang bisa mengubah) -->
+          <div class="mp-section-block mp-select-grid" id="lobby-host-controls">
+            <div>
+              <label class="mp-label" for="mp-online-surah">Surah Pertandingan</label>
+              <select id="mp-online-surah" class="mp-select"></select>
+            </div>
+            <div>
+              <label class="mp-label" for="mp-online-level">Level Kesulitan</label>
+              <select id="mp-online-level" class="mp-select">
+                <option value="mudah">🌱 Mudah (90d/soal)</option>
+                <option value="lumayan">🌟 Lumayan (60d/soal)</option>
+                <option value="sulit_banget">🔥 Sulit Banget (40d/soal)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="lobby-guest-wait" id="lobby-guest-wait" hidden>
+            ⏳ Menunggu Host memilih surah dan menekan <strong>Mulai Pertandingan</strong>...
+            <div class="lobby-match-preview" id="lobby-match-preview"></div>
+          </div>
+
+          <div class="lobby-actions">
+            <button class="btn-cartoon btn-green btn-xl" id="btn-lobby-start" type="button">🚀 Mulai Pertandingan!</button>
+            <button class="btn-cartoon btn-white btn-md" id="btn-lobby-leave" type="button">🚪 Keluar Room</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 10: TRANSISI GILIRAN (KHUSUS DUEL 1 PERANGKAT) -->
+    <section class="screen" id="screen-mp-turn">
+      <div class="turn-card cartoon-card">
+        <span class="badge-pill badge-sky" id="turn-badge">Giliran 1 dari 2</span>
+        <div class="turn-avatar bounce-slow" id="turn-avatar">🧒</div>
+        <h2 class="turn-title">Giliran <span id="turn-player-name">Pemain 1</span>!</h2>
+        <p class="turn-sub" id="turn-match-info">QS. Al-Ikhlas • Level Mudah</p>
+        <p class="turn-hint">Berikan perangkat ke pemain ini. Timer baru mulai setelah tombol di bawah ditekan!</p>
+
+        <div class="turn-scoreboard" id="turn-scoreboard"></div>
+
+        <button class="btn-cartoon btn-green btn-xl full-width" id="btn-turn-ready" type="button">
+          <span>▶️</span>
+          <span>Saya Siap, Mulai!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 11: PODIUM JUARA MULTIPLAYER -->
+    <section class="screen" id="screen-mp-podium">
+      <div class="podium-card cartoon-card">
+        <div class="confetti-strip" aria-hidden="true">🏆 🎉 🌟 🥇</div>
+        <h2 class="podium-title" id="podium-title">Podium Juara Multiplayer!</h2>
+        <p class="podium-sub" id="podium-sub">QS. Al-Ikhlas • Level Mudah</p>
+        <div class="podium-live-wait" id="podium-live-wait" hidden>⏳ Masih ada teman yang sedang menyelesaikan soal... Peringkat diperbarui otomatis!</div>
+
+        <div class="podium-list" id="podium-list"></div>
+
+        <div class="result-actions">
+          <button class="btn-cartoon btn-green btn-lg" id="btn-podium-rematch" type="button">🔄 Main Ronde Baru</button>
+          <button class="btn-cartoon btn-yellow btn-md" id="btn-podium-lb" type="button">🏆 Papan Juara</button>
+          <button class="btn-cartoon btn-white btn-md" id="btn-podium-home" type="button">🏠 Menu Utama</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-pill">
+      <span>✨ Created By <a href="https://santridev.com" target="_blank" rel="noopener noreferrer">Santridev.com</a></span>
+      <span class="footer-sep" aria-hidden="true">•</span>
+      <span class="footer-license">🎓 Gratis untuk Pendidikan</span>
+    </div>
+  </footer>
+
+  <!-- MODAL: BENAR / AYAT UTUH (UMAN BALIK EDUKATIF) -->
+  <div class="modal-backdrop" id="modal-correct" hidden>
+    <div class="modal-card cartoon-card correct-modal-card">
+      <div class="confetti-strip" aria-hidden="true">🎉 🌟 ✨ 🎊</div>
+      <div class="modal-emoji">😄</div>
+      <h3 class="modal-title" id="correct-modal-title">Benar! MasyaAllah!</h3>
+      <div class="modal-score-pill" id="correct-score-gain">+120 Poin</div>
+
+      <div class="full-ayah-box">
+        <div class="full-ayah-meta" id="correct-ayah-meta">QS. Al-Ikhlas : Ayat 1</div>
+        <div class="full-ayah-arabic arabic-text" id="correct-ayah-arabic" dir="rtl" lang="ar"></div>
+        <div class="full-ayah-trans" id="correct-ayah-trans"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cartoon btn-sky btn-md" id="btn-correct-replay-audio" type="button">🔊 Putar Murottal</button>
+        <button class="btn-cartoon btn-green btn-lg" id="btn-correct-next" type="button">Soal Berikutnya ➡️</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: UBAH NAMA PEMAIN & AVATAR (OPSIONAL, TANPA LOGIN) -->
+  <div class="modal-backdrop" id="modal-player" hidden>
+    <div class="modal-card cartoon-card">
+      <h3 class="modal-title">👋 Halo! Siapa Namamu?</h3>
+      <p class="modal-sub">Nama ini hanya untuk sapaan dan Papan Juara di perangkat ini (tanpa login).</p>
+
+      <div class="avatar-picker" id="avatar-picker">
+        <button type="button" class="avatar-opt active" data-avatar="🧒">🧒</button>
+        <button type="button" class="avatar-opt" data-avatar="👧">👧</button>
+        <button type="button" class="avatar-opt" data-avatar="👦">👦</button>
+        <button type="button" class="avatar-opt" data-avatar="🧕">🧕</button>
+        <button type="button" class="avatar-opt" data-avatar="🕌">🕌</button>
+        <button type="button" class="avatar-opt" data-avatar="🌟">🌟</button>
+      </div>
+
+      <input type="text" id="input-player-name" class="name-input" maxlength="24" placeholder="Tulis nama panggilanmu..." />
+
+      <div class="modal-actions">
+        <button class="btn-cartoon btn-white btn-md" id="btn-player-cancel" type="button">Batal</button>
+        <button class="btn-cartoon btn-green btn-md" id="btn-player-save" type="button">Simpan ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CARA BERMAIN (ONBOARDING SINGKAT) -->
+  <div class="modal-backdrop" id="modal-howto" hidden>
+    <div class="modal-card cartoon-card howto-card">
+      <h3 class="modal-title">💡 Cara Bermain SambungAyat</h3>
+      <div class="howto-steps">
+        <div class="howto-step">
+          <span class="step-num step-1">1</span>
+          <div>
+            <strong>Pilih Surah & Level</strong>
+            <p>Pilih salah satu dari 37 surah Juz 30 dan tingkat kesulitan: <em>Mudah</em>, <em>Lumayan</em>, atau <em>Sulit Banget</em>.</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <span class="step-num step-2">2</span>
+          <div>
+            <strong>Susun dari Kanan ke Kiri (RTL)</strong>
+            <p><strong>Seret (drag)</strong> atau cukup <strong>ketuk (tap)</strong> potongan ayat ke slot bernomor <strong>1, 2, 3... dari kanan ke kiri</strong>.</p>
+          </div>
+        </div>
+        <div class="howto-step">
+          <span class="step-num step-3">3</span>
+          <div>
+            <strong>Dengar Murottal & Raih 3 Bintang</strong>
+            <p>Gunakan audio <em>Syaikh Mishary Alafasy</em> atau tombol <em>Petunjuk</em> jika butuh bantuan, lalu tekan <strong>Periksa Jawaban</strong>!</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cartoon btn-green btn-lg full-width" id="btn-howto-close" type="button">Siap Bermain! 🚀</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Ringan -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Elemen Drag Ghost untuk Pointer Drag Smooth di HP & Desktop -->
+  <div class="drag-ghost arabic-text" id="drag-ghost" dir="rtl" lang="ar" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
