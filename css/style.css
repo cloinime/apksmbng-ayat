@@ -3798,28 +3798,504 @@ body[data-theme="adult-dark"] .toast {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
 }
 
-/* Responsif Tablet & Mobile */
-@media (max-width: 900px) {
-  .home-mini-stats-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* =========================================================
+   DOCK BAWAH: WAKTU (TIMER) & CLUE JAWABAN
+   ========================================================= */
+.puzzle-bottom-dock {
+  margin-top: 14px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: minmax(190px, 230px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.dock-timer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dock-timer-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--sky-soft);
+  border: 3px solid #7DD3FC;
+  color: var(--sky-dark);
+}
+
+.dock-timer-box.danger {
+  background: var(--red-soft);
+  border-color: var(--red-dark);
+  color: var(--red-dark);
+  animation: pulseTimerDanger 0.8s ease-in-out infinite;
+}
+
+@keyframes pulseTimerDanger {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+.dock-timer-ico {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.dock-timer-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.dock-timer-lbl {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+.dock-timer-val {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dock-attempts {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  color: var(--ink-muted);
+}
+
+.dock-clue-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dock-clue-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.dock-clue-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.dock-qari-mini {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.dock-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.dock-tools-row .btn-cartoon {
+  min-height: 44px;
+}
+
+.dock-translation-box {
+  margin-top: 2px;
+}
+
+/* Dark Mode support untuk Dock Bawah */
+body[data-theme="adult-dark"] .dock-timer-box {
+  background: #17304A;
+  border-color: #38BDF8;
+  color: #E0F2FE;
+}
+
+body[data-theme="adult-dark"] .dock-timer-box.danger {
+  background: #4C1D24;
+  border-color: #FB7185;
+  color: #FFE4E6;
+}
+
+body[data-theme="adult-dark"] .dock-attempts {
+  background: #1E293B;
+  border-color: #334155;
+  color: #CBD5E1;
+}
+
+body[data-theme="adult-dark"] .dock-clue-title {
+  color: #F8FAFC;
+}
+
+/* Modal mobile-safe max height */
+.modal-card {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+/* =========================================================
+   RESPONSIF TERSTRUKTUR: DESKTOP (≥1024px), TABLET (601–1023px), MOBILE (≤600px)
+   ========================================================= */
+
+/* 1. WEBSITE DESKTOP LEGA (≥ 1024px) */
+@media (min-width: 1024px) {
+  .app-shell {
+    max-width: 1060px;
+    padding: 20px 24px 36px;
   }
-  .quick-nav-grid-5 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  .surah-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .juz-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
-  .browse-tabs {
-    grid-template-columns: 1fr;
+/* 2. TABLET PORTRAIT & LANDSCAPE (601px – 1023px) */
+@media (max-width: 1023px) and (min-width: 601px) {
+  .app-shell {
+    max-width: 840px;
+    padding: 16px 18px 32px;
   }
+
+  .home-mini-stats-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-nav-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .surah-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .juz-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tracks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .puzzle-bottom-dock {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  .dock-timer-col {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dock-timer-box {
+    padding: 9px 14px;
+  }
+
+  .dock-timer-val {
+    font-size: 1.35rem;
+  }
+
+  .dock-tools-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+
+  .piece-card {
+    min-height: 52px;
+  }
+}
+
+/* 3. MOBILE / SMARTPHONE (≤ 600px) */
+@media (max-width: 600px) {
+  .app-shell {
+    padding: 10px 10px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .brand-v2-tag {
+    display: none;
+  }
+
+  /* Age Switcher 2x2 rapi */
   .age-switcher-bar {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    padding: 10px 12px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
+
+  .age-pills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .age-pill {
+    width: 100%;
+    text-align: center;
+    padding: 8px 8px;
+    font-size: 0.82rem;
+  }
+
+  /* Hero CTA & Stats di Mobile */
+  .hero-cta-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hero-cta-group #btn-start-play {
+    grid-column: 1 / -1;
+  }
+
+  .hero-cta-group .btn-cartoon {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 10px;
+    font-size: 0.92rem;
+  }
+
+  .home-mini-stats-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .quick-nav-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .quick-nav-grid-5 .nav-tile:last-child {
+    grid-column: 1 / -1;
+  }
+
+  /* Browse Tabs tetap 3 kolom horizontal ringkas agar tidak buang tinggi layar */
+  .browse-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .browse-tab {
+    padding: 9px 6px;
+    font-size: 0.78rem;
+  }
+
+  .juz-grid,
+  .progress-juz-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .juz-card {
+    padding: 12px;
+  }
+
+  .juz-card-actions {
+    flex-direction: column;
+  }
+
   .surah-juz-select {
     width: 100%;
   }
+
   .track-actions {
     flex-direction: column;
+  }
+
+  /* Header Puzzle Ultra-Ringkas agar Papan Jawaban langsung tampil di atas */
+  .puzzle-hud {
+    padding: 10px 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  .hud-surah-name {
+    font-size: 0.96rem;
+  }
+
+  .hud-ayah-badge {
+    gap: 4px;
+    font-size: 0.74rem;
+  }
+
+  .answer-board,
+  .bank-board,
+  .mhq-prompt-card {
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .board-header {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .board-title {
+    font-size: 0.88rem;
+  }
+
+  .rtl-guide-pill {
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .answer-slots-rtl,
+  .pieces-bank-rtl {
+    gap: 8px;
+  }
+
+  .answer-slot {
+    min-width: 78px;
+    min-height: 54px;
+    padding: 6px 8px;
+  }
+
+  .piece-card {
+    padding: 7px 12px;
+    min-height: 44px;
+  }
+
+  /* Dock Bawah (Waktu & Clue) Khusus Mobile */
+  .puzzle-bottom-dock {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+
+  .dock-timer-col {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .dock-timer-box {
+    padding: 8px 12px;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .dock-timer-ico {
+    font-size: 1.3rem;
+  }
+
+  .dock-timer-lbl {
+    font-size: 0.65rem;
+  }
+
+  .dock-timer-val {
+    font-size: 1.2rem;
+  }
+
+  .dock-attempts {
+    flex: 1;
+    font-size: 0.74rem;
+    padding: 7px 8px;
+    text-align: right;
+  }
+
+  .dock-clue-header {
+    gap: 4px;
+  }
+
+  .dock-clue-title {
+    font-size: 0.86rem;
+  }
+
+  .dock-qari-mini {
+    font-size: 0.72rem;
+  }
+
+  .dock-tools-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .dock-tools-row .btn-cartoon {
+    width: 100%;
+    justify-content: center;
+    font-size: 0.82rem;
+    padding: 10px 8px;
+    min-height: 44px;
+  }
+
+  .dock-tools-row #btn-toggle-trans {
+    grid-column: 1 / -1;
+  }
+
+  .dock-translation-box {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+
+  /* MHQ Option Cards di Mobile */
+  .mhq-option-btn {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .mhq-opt-letter {
+    width: 32px;
+    height: 32px;
+    font-size: 0.88rem;
+  }
+
+  /* Modal & Footer Mobile */
+  .modal-card {
+    width: 95%;
+    padding: 18px 14px;
+  }
+
+  .footer-pill {
+    font-size: 0.76rem;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 4px 8px;
+  }
+}
+
+/* 4. MOBILE LAYAR KECIL (≤ 390px) */
+@media (max-width: 390px) {
+  body[data-font-size="normal"] { --arabic-size: 1.32rem; }
+  body[data-font-size="large"] { --arabic-size: 1.55rem; }
+  body[data-font-size="xlarge"] { --arabic-size: 1.85rem; }
+
+  .browse-tab {
+    font-size: 0.72rem;
+    padding: 8px 4px;
+  }
+
+  .dock-timer-col {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dock-attempts {
+    text-align: center;
   }
 }

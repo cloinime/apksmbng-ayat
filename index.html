@@ -431,7 +431,7 @@
       <!-- Live Scoreboard Strip (Multiplayer) -->
       <div class="mp-live-bar cartoon-card" id="mp-live-bar" hidden></div>
 
-      <!-- Header Puzzle -->
+      <!-- Header Puzzle Ringkas (Fokus Papan Ayat Langsung di Atas) -->
       <div class="puzzle-hud cartoon-card">
         <div class="hud-left">
           <button class="btn-cartoon btn-white btn-xs" id="btn-puzzle-exit" type="button" title="Keluar Sesi">✖️</button>
@@ -451,46 +451,12 @@
             <span>🌟</span>
             <strong id="hud-score">0</strong>
           </div>
-          <div class="hud-chip chip-timer" id="hud-timer-box" title="Sisa Waktu">
-            <span>⏱️</span>
-            <strong id="hud-timer">01:30</strong>
-          </div>
         </div>
       </div>
 
       <!-- Progress Bar Soal -->
       <div class="puzzle-progress-track" aria-hidden="true">
         <div class="puzzle-progress-fill" id="puzzle-progress-fill" style="width: 0%;"></div>
-      </div>
-
-      <!-- Area Bantuan, Audio Mishary Alafasy & Terjemahan -->
-      <div class="puzzle-tools-card cartoon-card">
-        <div class="tools-row">
-          <button class="btn-cartoon btn-sky btn-sm" id="btn-play-audio" type="button">
-            <span id="audio-btn-icon">🔊</span>
-            <span id="audio-btn-label">Dengar Murottal</span>
-          </button>
-
-          <button class="btn-cartoon btn-yellow btn-sm" id="btn-use-hint" type="button">
-            <span>💡</span>
-            <span>Petunjuk (<span id="hint-remaining">3</span>)</span>
-          </button>
-
-          <button class="btn-cartoon btn-purple btn-sm" id="btn-toggle-trans" type="button" style="display:none;">
-            <span>📖</span>
-            <span>Lihat Arti</span>
-          </button>
-        </div>
-
-        <div class="audio-credit-line">
-          <span>🎙️ Qari: <strong>Syaikh Mishary Rashid Alafasy</strong></span>
-          <span id="hud-attempts-info" class="attempts-pill"></span>
-        </div>
-
-        <div class="translation-box" id="puzzle-translation-box">
-          <span class="trans-label">Terjemahan:</span>
-          <p class="trans-text" id="puzzle-translation-text">...</p>
-        </div>
       </div>
 
       <!-- MODE A: SUSUN POTONGAN AYAT (RTL) -->
@@ -534,6 +500,49 @@
 
       <!-- Umpan Balik Inline -->
       <div class="feedback-banner" id="puzzle-feedback" role="status" aria-live="polite" hidden></div>
+
+      <!-- DOCK BAWAH: WAKTU (TIMER) & CLUE / BANTUAN JAWABAN -->
+      <div class="puzzle-bottom-dock cartoon-card" id="puzzle-bottom-dock" aria-label="Waktu dan Bantuan Jawaban">
+        <div class="dock-timer-col">
+          <div class="dock-timer-box chip-timer" id="hud-timer-box" title="Sisa Waktu Soal">
+            <span class="dock-timer-ico" aria-hidden="true">⏱️</span>
+            <div class="dock-timer-text">
+              <span class="dock-timer-lbl">Sisa Waktu</span>
+              <strong class="dock-timer-val" id="hud-timer">01:30</strong>
+            </div>
+          </div>
+          <div id="hud-attempts-info" class="attempts-pill dock-attempts"></div>
+        </div>
+
+        <div class="dock-clue-col">
+          <div class="dock-clue-header">
+            <span class="dock-clue-title">💡 Clue &amp; Bantuan Jawaban</span>
+            <span class="dock-qari-mini">🎙️ <strong>Syaikh Mishary Alafasy</strong></span>
+          </div>
+
+          <div class="tools-row dock-tools-row">
+            <button class="btn-cartoon btn-yellow btn-sm" id="btn-use-hint" type="button">
+              <span>💡</span>
+              <span>Petunjuk (<span id="hint-remaining">3</span>)</span>
+            </button>
+
+            <button class="btn-cartoon btn-sky btn-sm" id="btn-play-audio" type="button">
+              <span id="audio-btn-icon">🔊</span>
+              <span id="audio-btn-label">Dengar Murottal</span>
+            </button>
+
+            <button class="btn-cartoon btn-purple btn-sm" id="btn-toggle-trans" type="button" style="display:none;">
+              <span>📖</span>
+              <span>Lihat Arti</span>
+            </button>
+          </div>
+
+          <div class="translation-box dock-translation-box" id="puzzle-translation-box">
+            <span class="trans-label">📖 Clue Terjemahan:</span>
+            <p class="trans-text" id="puzzle-translation-text">...</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- SCREEN 5: HASIL PERMAINAN & RAPOR TAHFIDZ -->
