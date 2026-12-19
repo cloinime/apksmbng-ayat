@@ -76,7 +76,7 @@ body[data-font-size="xlarge"] {
 html, body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  min-height: 100vh;
   font-family: var(--font-ui);
   color: var(--ink-dark);
   background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 45%, var(--bg-sky-bot) 100%);
@@ -2547,5 +2547,1279 @@ html, body {
 
   .piece-card {
     padding: 6px 14px;
+  }
+}
+
+
+/* =========================================================
+   SAMBUNGAYAT v2 — 30 JUZ, TAHFIDZ GRADING, MULTI-AGE THEMES
+   ========================================================= */
+
+.brand-v2-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* Age Switcher Bar di Menu Utama */
+.age-switcher-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 18px;
+  margin-bottom: 16px;
+}
+
+.age-switcher-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.92rem;
+}
+
+.age-switcher-label small {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.age-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.age-pill {
+  border: 2px solid #CBD5E1;
+  background: #F8FAFC;
+  color: var(--ink-dark);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.age-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--green);
+}
+
+.age-pill.active {
+  background: var(--green);
+  border-color: var(--green-dark);
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+
+.age-pill-dark.active {
+  background: #1E293B;
+  border-color: #0F172A;
+  color: #FDE047;
+  box-shadow: 0 3px 0 #020617;
+}
+
+/* Visual Switch: Anak vs Remaja/Dewasa */
+.visual-mature-only {
+  display: none;
+}
+
+body[data-theme="teen"] .visual-kids-only,
+body[data-theme="adult"] .visual-kids-only,
+body[data-theme="adult-dark"] .visual-kids-only {
+  display: none;
+}
+
+body[data-theme="teen"] .visual-mature-only,
+body[data-theme="adult"] .visual-mature-only,
+body[data-theme="adult-dark"] .visual-mature-only {
+  display: block;
+}
+
+.emblem-stage {
+  width: 100%;
+  max-width: 260px;
+}
+
+.mushaf-emblem-card {
+  background: linear-gradient(145deg, #065F46 0%, #0F766E 55%, #047857 100%);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: 24px 18px;
+  text-align: center;
+  border: 3px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 12px 28px rgba(4, 120, 87, 0.25);
+}
+
+.emblem-arabic {
+  font-size: 2.05rem;
+  line-height: 1.7;
+  color: #FEF08A;
+  margin-bottom: 8px;
+}
+
+.emblem-rank-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.emblem-meta {
+  font-size: 0.82rem;
+  opacity: 0.92;
+  font-weight: 700;
+}
+
+.emblem-grade-strip {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.28);
+  font-size: 0.78rem;
+  color: #FDE68A;
+  font-weight: 700;
+}
+
+/* Home Stats 4 Columns & Quick Nav 5 Columns */
+.home-mini-stats-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.mini-stat-box.stat-sky {
+  background: var(--sky-soft);
+  border-color: #BAE6FD;
+}
+
+.mini-stat-sub {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.footer-visitor small {
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.quick-nav-grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.nav-tile.tile-orange {
+  background: linear-gradient(145deg, #FFF7ED 0%, #FFEDD5 100%);
+  border-color: #FDBA74;
+}
+
+.footer-visitor {
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+/* Browse Tabs (Jalur Target / 30 Juz / 114 Surah) */
+.browse-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+
+.browse-tab {
+  border: 2px solid transparent;
+  background: #F1F5F9;
+  color: var(--ink-muted);
+  border-radius: 14px;
+  padding: 11px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.browse-tab:hover {
+  background: #E2E8F0;
+  color: var(--ink-dark);
+}
+
+.browse-tab.active {
+  background: var(--green);
+  color: #FFFFFF;
+  border-color: var(--green-dark);
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+
+/* Jalur Target Kurikulum */
+.tracks-tier-section {
+  margin-bottom: 22px;
+}
+
+.tier-heading {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+  color: var(--ink-dark);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tier-heading small {
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.track-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  border: 3px solid #E2E8F0;
+  box-shadow: 0 6px 0 #CBD5E1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.track-card.tier-dasar { border-color: #6EE7B7; box-shadow: 0 6px 0 #10B981; }
+.track-card.tier-menengah { border-color: #93C5FD; box-shadow: 0 6px 0 #3B82F6; }
+.track-card.tier-tuntas { border-color: #FCD34D; box-shadow: 0 6px 0 #D97706; }
+
+.track-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.track-emoji {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: #F1F5F9;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.track-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  color: var(--ink-dark);
+}
+
+.track-sub {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.track-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+  flex: 1;
+}
+
+.track-progress-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.track-mini-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.track-mini-bar > div {
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), #34D399);
+  border-radius: 999px;
+}
+
+.track-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.track-actions button {
+  flex: 1;
+}
+
+/* Grid 30 Juz */
+.juz-order-label {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.juz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.juz-card {
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 3px solid #CBD5E1;
+  box-shadow: 0 5px 0 #CBD5E1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease;
+}
+
+.juz-card:hover {
+  transform: translateY(-2px);
+}
+
+.juz-card.completed {
+  border-color: #34D399;
+  box-shadow: 0 5px 0 #059669;
+}
+
+.juz-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.juz-num-pill {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.juz-pct-tag {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.juz-name {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--ink-dark);
+}
+
+.juz-range {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  line-height: 1.35;
+}
+
+.juz-card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.juz-card-actions button {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+}
+
+/* Filter Surah & Active Filter Banner */
+.surah-juz-select {
+  width: auto;
+  min-width: 175px;
+  padding: 10px 14px;
+}
+
+.active-filter-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--sky-soft);
+  border: 2px solid #7DD3FC;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--sky-dark);
+}
+
+.active-filter-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Juz Slice Bar untuk Surah Panjang */
+.juz-slice-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed #E2E8F0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.juz-slice-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.juz-slice-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-badge-juz {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+/* Ujian Tasmi' / Munaqasyah Setup */
+.exam-setup-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.grade-scale-box {
+  background: #F8FAFC;
+  border: 2px dashed #CBD5E1;
+  border-radius: 18px;
+  padding: 14px 16px;
+}
+
+.grade-scale-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.grade-scale-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grade-chip {
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+
+.grade-mumtaz { background: #FEF3C7; color: #92400E; border-color: #F59E0B; }
+.grade-jayyid-jiddan { background: #D1FAE5; color: #065F46; border-color: #10B981; }
+.grade-jayyid { background: #E0F2FE; color: #075985; border-color: #0EA5E9; }
+.grade-maqbul { background: #FFEDD5; color: #9A3412; border-color: #F97316; }
+.grade-naqish { background: #FFE4E6; color: #9F1239; border-color: #F43F5E; }
+.grade-ulangan { background: #F1F5F9; color: #475569; border-color: #94A3B8; }
+
+/* Mode MHQ: Sambung Ayat Berikutnya */
+.mhq-prompt-card {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.mhq-prompt-arabic {
+  font-size: calc(var(--arabic-size) * 1.05);
+  line-height: 2.25;
+  text-align: right;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--green-soft);
+  border: 2px solid #A7F3D0;
+  color: var(--ink-dark);
+  margin-top: 10px;
+}
+
+.mhq-options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.mhq-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: right;
+  background: var(--card-bg);
+  border: 3px solid #CBD5E1;
+  box-shadow: 0 5px 0 #CBD5E1;
+  border-radius: 18px;
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+
+.mhq-option-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--sky);
+  background: #F0F9FF;
+}
+
+.mhq-option-btn.correct-pick {
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: 0 5px 0 var(--green-dark);
+}
+
+.mhq-option-btn.wrong-pick {
+  border-color: var(--orange-dark);
+  background: var(--orange-soft);
+  box-shadow: 0 5px 0 var(--orange-dark);
+}
+
+.mhq-option-btn.hint-eliminated {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.mhq-opt-letter {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--sky-soft);
+  color: var(--sky-dark);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.mhq-opt-arabic {
+  flex: 1;
+  font-size: calc(var(--arabic-size) * 0.92);
+  line-height: 2.1;
+  color: var(--ink-dark);
+}
+
+/* Result Grade Banner & 3-Aspect Breakdown */
+.result-grade-banner {
+  margin: 12px auto 16px;
+  max-width: 460px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 3px solid #F59E0B;
+  background: #FFFBEB;
+  text-align: center;
+}
+
+.result-grade-banner.grade-mumtaz { background: #FEF3C7; border-color: #F59E0B; color: #78350F; }
+.result-grade-banner.grade-jayyid-jiddan { background: #ECFDF5; border-color: #10B981; color: #064E3B; }
+.result-grade-banner.grade-jayyid { background: #E0F2FE; border-color: #0EA5E9; color: #0C4A6E; }
+.result-grade-banner.grade-maqbul { background: #FFF7ED; border-color: #F97316; color: #7C2D12; }
+.result-grade-banner.grade-naqish { background: #FFF1F2; border-color: #F43F5E; color: #881337; }
+.result-grade-banner.grade-ulangan { background: #F1F5F9; border-color: #94A3B8; color: #334155; }
+
+.grade-arab {
+  font-size: 1.75rem;
+  line-height: 1.5;
+}
+
+.grade-main-label {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.grade-nilai-pill {
+  display: inline-block;
+  margin: 6px 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.grade-desc {
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.breakdown-card {
+  max-width: 520px;
+  margin: 14px auto 18px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #F8FAFC;
+  border: 2px solid #E2E8F0;
+  text-align: left;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.breakdown-row:first-child {
+  margin-top: 0;
+}
+
+.bd-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  overflow: hidden;
+}
+
+.bd-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+
+.bd-green { background: linear-gradient(90deg, #10B981, #34D399); }
+.bd-sky { background: linear-gradient(90deg, #0284C7, #38BDF8); }
+.bd-purple { background: linear-gradient(90deg, #7E22CE, #A855F7); }
+
+/* Refleksi Tahsin */
+.tahsin-box {
+  max-width: 560px;
+  margin: 16px auto;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #F8FAFC;
+  border: 2px dashed #CBD5E1;
+}
+
+.tahsin-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.tahsin-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Muraja'ah Pintar */
+.murajaah-card {
+  padding: 22px;
+}
+
+.murajaah-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px dashed #E2E8F0;
+}
+
+.murajaah-hint {
+  margin: 4px 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.murajaah-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.murajaah-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 10px;
+}
+
+.murajaah-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #FFF7ED;
+  border: 2px solid #FDBA74;
+}
+
+.murajaah-item strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink-dark);
+}
+
+.murajaah-item small {
+  color: var(--ink-muted);
+  font-weight: 700;
+}
+
+/* Progress 30 Juz Grid & Exam History */
+.prog-rank-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--yellow-soft);
+  border: 2px solid var(--yellow);
+  color: #92400E;
+  font-size: 0.84rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.progress-juz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.prog-juz-tile {
+  background: var(--card-bg);
+  border: 2px solid #CBD5E1;
+  border-radius: 16px;
+  padding: 12px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.prog-juz-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+}
+
+.prog-juz-tile.done {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.exam-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exam-hist-card {
+  background: var(--card-bg);
+  border: 2px solid #CBD5E1;
+  border-radius: 18px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Settings Theme Cards */
+.theme-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.theme-opt-card {
+  border: 3px solid #CBD5E1;
+  background: #F8FAFC;
+  border-radius: 16px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  color: var(--ink-dark);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-opt-card:hover {
+  transform: translateY(-2px);
+}
+
+.theme-opt-card.active {
+  border-color: var(--green);
+  background: var(--green-soft);
+  box-shadow: 0 4px 0 var(--green-dark);
+}
+
+.theme-opt-ico {
+  font-size: 1.65rem;
+}
+
+.theme-opt-card small {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+/* =========================================================
+   TEMA REMAJA (MODERN VIBRANT ISLAMI)
+   ========================================================= */
+body[data-theme="teen"] {
+  --bg-sky-top: #EEF2FF;
+  --bg-sky-mid: #F0FDF4;
+  --bg-sky-bot: #ECFEFF;
+  --font-ui: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Fredoka', sans-serif;
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-piece: 14px;
+}
+
+body[data-theme="teen"] .sun-orb,
+body[data-theme="teen"] .cloud,
+body[data-theme="teen"] .mosque-hills {
+  display: none;
+}
+
+body[data-theme="teen"] .islamic-pattern-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(16, 185, 129, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 22%, rgba(99, 102, 241, 0.14), transparent 36%),
+    radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.1), transparent 40%);
+}
+
+body[data-theme="teen"] .cartoon-card {
+  border-width: 2px;
+  border-color: #E2E8F0;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+}
+
+body[data-theme="teen"] .btn-cartoon {
+  box-shadow: 0 4px 0 rgba(15, 23, 42, 0.18);
+}
+
+/* =========================================================
+   TEMA DEWASA (MUSHAF ELEGAN TERANG)
+   ========================================================= */
+body[data-theme="adult"] {
+  --bg-sky-top: #FBF8F1;
+  --bg-sky-mid: #F6F1E4;
+  --bg-sky-bot: #EFE8D8;
+  --card-bg: #FFFDF8;
+  --ink-dark: #1C2621;
+  --ink-muted: #52615A;
+  --green: #0F766E;
+  --green-dark: #115E59;
+  --green-soft: #ECFDF5;
+  --font-ui: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+  --font-display: 'Plus Jakarta Sans', Georgia, serif;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-piece: 12px;
+}
+
+body[data-theme="adult"] .sun-orb,
+body[data-theme="adult"] .cloud,
+body[data-theme="adult"] .mosque-hills {
+  display: none;
+}
+
+body[data-theme="adult"] .islamic-pattern-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(15, 118, 110, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(180, 83, 9, 0.08), transparent 42%);
+}
+
+body[data-theme="adult"] .cartoon-card {
+  border: 1.5px solid #DFD6C3;
+  box-shadow: 0 6px 20px rgba(28, 38, 33, 0.06);
+}
+
+body[data-theme="adult"] .topbar {
+  background: rgba(255, 253, 248, 0.92);
+  border-bottom: 1.5px solid #E5DCCB;
+}
+
+body[data-theme="adult"] .btn-cartoon {
+  box-shadow: 0 3px 0 rgba(17, 94, 89, 0.25);
+}
+
+body[data-theme="adult"] .surah-card,
+body[data-theme="adult"] .track-card,
+body[data-theme="adult"] .juz-card {
+  border-width: 1.5px;
+  box-shadow: 0 4px 12px rgba(28, 38, 33, 0.05);
+}
+
+/* =========================================================
+   TEMA DEWASA MODE GELAP (MURAJA'AH MALAM NYAMAN MATA)
+   ========================================================= */
+html[data-theme="adult-dark"],
+body[data-theme="adult-dark"] {
+  --bg-sky-top: #0B1320;
+  --bg-sky-mid: #0F172A;
+  --bg-sky-bot: #111827;
+  --card-bg: #162032;
+  --ink-dark: #F1F5F9;
+  --ink-muted: #94A3B8;
+  --green: #10B981;
+  --green-dark: #059669;
+  --green-soft: rgba(16, 185, 129, 0.16);
+  --sky-soft: rgba(56, 189, 248, 0.16);
+  --yellow-soft: rgba(251, 191, 36, 0.16);
+  --orange-soft: rgba(251, 146, 60, 0.16);
+  --purple-soft: rgba(168, 85, 247, 0.16);
+  --pink-soft: rgba(244, 114, 182, 0.16);
+  --font-ui: 'Plus Jakarta Sans', 'Nunito', sans-serif;
+  --font-display: 'Plus Jakarta Sans', Georgia, serif;
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --radius-piece: 12px;
+  background: linear-gradient(180deg, #0B1320 0%, #0F172A 50%, #111827 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+body[data-theme="adult-dark"] .sun-orb,
+body[data-theme="adult-dark"] .cloud,
+body[data-theme="adult-dark"] .mosque-hills {
+  display: none;
+}
+
+body[data-theme="adult-dark"] .islamic-pattern-layer {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(16, 185, 129, 0.12), transparent 38%),
+    radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.08), transparent 40%);
+}
+
+body[data-theme="adult-dark"] .cartoon-card,
+body[data-theme="adult-dark"] .modal-card,
+body[data-theme="adult-dark"] .surah-card,
+body[data-theme="adult-dark"] .track-card,
+body[data-theme="adult-dark"] .juz-card,
+body[data-theme="adult-dark"] .prog-juz-tile,
+body[data-theme="adult-dark"] .exam-hist-card,
+body[data-theme="adult-dark"] .mhq-option-btn,
+body[data-theme="adult-dark"] .mp-tab,
+body[data-theme="adult-dark"] .turn-card {
+  background: var(--card-bg);
+  border-color: #2A3950;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  color: var(--ink-dark);
+}
+
+body[data-theme="adult-dark"] .topbar {
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid #26354B;
+}
+
+body[data-theme="adult-dark"] .brand-chip,
+body[data-theme="adult-dark"] .player-pill,
+body[data-theme="adult-dark"] .star-pill,
+body[data-theme="adult-dark"] .age-pill,
+body[data-theme="adult-dark"] .browse-tab,
+body[data-theme="adult-dark"] .pill-toggle,
+body[data-theme="adult-dark"] .btn-white,
+body[data-theme="adult-dark"] .mp-select,
+body[data-theme="adult-dark"] .search-input,
+body[data-theme="adult-dark"] .name-input,
+body[data-theme="adult-dark"] .room-code-input,
+body[data-theme="adult-dark"] .theme-opt-card,
+body[data-theme="adult-dark"] .breakdown-card,
+body[data-theme="adult-dark"] .grade-scale-box,
+body[data-theme="adult-dark"] .tahsin-box,
+body[data-theme="adult-dark"] .translation-box,
+body[data-theme="adult-dark"] .full-ayah-box,
+body[data-theme="adult-dark"] .arabic-preview,
+body[data-theme="adult-dark"] .footer-pill,
+body[data-theme="adult-dark"] .howto-step,
+body[data-theme="adult-dark"] .lb-row,
+body[data-theme="adult-dark"] .prog-surah-row,
+body[data-theme="adult-dark"] .podium-row,
+body[data-theme="adult-dark"] .review-item,
+body[data-theme="adult-dark"] .mp-live-chip,
+body[data-theme="adult-dark"] .mp-player-input-card,
+body[data-theme="adult-dark"] .mp-player-name-input,
+body[data-theme="adult-dark"] .mp-avatar-cycle,
+body[data-theme="adult-dark"] .mp-online-info,
+body[data-theme="adult-dark"] .lobby-code-banner,
+body[data-theme="adult-dark"] .lobby-status-pill,
+body[data-theme="adult-dark"] .lobby-player-chip,
+body[data-theme="adult-dark"] .lobby-guest-wait,
+body[data-theme="adult-dark"] .avatar-opt,
+body[data-theme="adult-dark"] .res-stat,
+body[data-theme="adult-dark"] .lvl-chip {
+  background: #1E293B;
+  border-color: #334155;
+  color: #F1F5F9;
+}
+
+body[data-theme="adult-dark"] .howto-step strong,
+body[data-theme="adult-dark"] .mp-tab strong,
+body[data-theme="adult-dark"] .lb-player,
+body[data-theme="adult-dark"] .podium-name,
+body[data-theme="adult-dark"] .prog-surah-title,
+body[data-theme="adult-dark"] .setting-row strong {
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .howto-step p,
+body[data-theme="adult-dark"] .mp-tab small,
+body[data-theme="adult-dark"] .lb-meta,
+body[data-theme="adult-dark"] .podium-meta,
+body[data-theme="adult-dark"] .setting-row small,
+body[data-theme="adult-dark"] .audio-credit-line,
+body[data-theme="adult-dark"] .review-item-tr {
+  color: #94A3B8;
+}
+
+/* Rank & Winner Highlights di Mode Gelap */
+body[data-theme="adult-dark"] .lb-row.rank-1,
+body[data-theme="adult-dark"] .podium-row.winner-1 {
+  background: linear-gradient(135deg, #2D2612 0%, #3A2E14 100%);
+  border-color: #D97706;
+  color: #FEF3C7;
+}
+
+body[data-theme="adult-dark"] .lb-row.rank-2,
+body[data-theme="adult-dark"] .podium-row.winner-2 {
+  background: linear-gradient(135deg, #1E293B 0%, #2B394E 100%);
+  border-color: #64748B;
+}
+
+body[data-theme="adult-dark"] .lb-row.rank-3,
+body[data-theme="adult-dark"] .podium-row.winner-3 {
+  background: linear-gradient(135deg, #2C1F18 0%, #3B281E 100%);
+  border-color: #C2410C;
+}
+
+/* Active States yang Tegas di Mode Gelap */
+body[data-theme="adult-dark"] .pill-toggle.active,
+body[data-theme="adult-dark"] .browse-tab.active,
+body[data-theme="adult-dark"] .age-pill.active,
+body[data-theme="adult-dark"] .mp-tab.active,
+body[data-theme="adult-dark"] .theme-opt-card.active,
+body[data-theme="adult-dark"] .avatar-opt.active,
+body[data-theme="adult-dark"] .lvl-chip.done,
+body[data-theme="adult-dark"] .mp-live-chip.active-turn {
+  background: #0F766E;
+  border-color: #2DD4BF;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #064E3B;
+}
+
+body[data-theme="adult-dark"] .age-pill-dark.active {
+  background: #F59E0B;
+  border-color: #FCD34D;
+  color: #0F172A;
+  box-shadow: 0 3px 0 #B45309;
+}
+
+body[data-theme="adult-dark"] .nav-tile,
+body[data-theme="adult-dark"] .mini-stat-box,
+body[data-theme="adult-dark"] .level-card,
+body[data-theme="adult-dark"] .mp-online-box,
+body[data-theme="adult-dark"] .murajaah-item,
+body[data-theme="adult-dark"] .surah-banner {
+  background: #1B273A;
+  border-color: #334155;
+  color: #F1F5F9;
+}
+
+body[data-theme="adult-dark"] .answer-slot {
+  background: #131E30;
+  border-color: #475569;
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .slot-number-badge {
+  background: #0F766E;
+  color: #FFFFFF;
+}
+
+/* Kartu Potongan Ayat (.piece-card) & 5 Variasi Warna Gelap Kontras Tinggi */
+body[data-theme="adult-dark"] .piece-card,
+body[data-theme="adult-dark"] .drag-ghost {
+  background: #1E324A;
+  border-color: #3B82F6;
+  color: #F8FAFC;
+  box-shadow: 0 4px 0 #0F172A;
+}
+
+body[data-theme="adult-dark"] .piece-card.piece-tone-0 { background: #173347; border-color: #38BDF8; color: #F8FAFC; }
+body[data-theme="adult-dark"] .piece-card.piece-tone-1 { background: #14362C; border-color: #34D399; color: #F8FAFC; }
+body[data-theme="adult-dark"] .piece-card.piece-tone-2 { background: #2D234A; border-color: #C084FC; color: #F8FAFC; }
+body[data-theme="adult-dark"] .piece-card.piece-tone-3 { background: #3A2A16; border-color: #FBBF24; color: #FEF3C7; }
+body[data-theme="adult-dark"] .piece-card.piece-tone-4 { background: #3B1E32; border-color: #F472B6; color: #FDF2F8; }
+
+body[data-theme="adult-dark"] .piece-card.in-slot {
+  background: #1A3A36;
+  border-color: #2DD4BF;
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .piece-card.is-hint-locked {
+  background: #144030;
+  border-color: #10B981;
+  color: #D1FAE5;
+}
+
+body[data-theme="adult-dark"] .piece-card.is-wrong {
+  background: #472017;
+  border-color: #FB923C;
+  color: #FFEDD5;
+}
+
+body[data-theme="adult-dark"] .active-filter-banner {
+  background: #17304A;
+  border-color: #38BDF8;
+  color: #E0F2FE;
+}
+
+body[data-theme="adult-dark"] .feedback-banner.warn {
+  background: #3B2214;
+  border-color: #F97316;
+  color: #FFEDD5;
+}
+
+body[data-theme="adult-dark"] .unlock-notice {
+  background: #14362C;
+  border-color: #10B981;
+  color: #D1FAE5;
+}
+
+body[data-theme="adult-dark"] .result-score-badge {
+  background: linear-gradient(135deg, #1E293B 0%, #0F3B36 100%);
+  border-color: #10B981;
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .mascot-bubble {
+  background: #1E293B;
+  border-color: #334155;
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .result-grade-banner {
+  background: #1E293B;
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .grade-nilai-pill {
+  background: rgba(15, 23, 42, 0.7);
+  color: #FDE047;
+}
+
+body[data-theme="adult-dark"] .mhq-prompt-arabic {
+  background: #112233;
+  border-color: #1E4D45;
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .mhq-option-btn:hover:not(:disabled) {
+  background: #22344D;
+  border-color: #38BDF8;
+}
+
+body[data-theme="adult-dark"] .mhq-option-btn.correct-pick {
+  background: #143D30;
+  border-color: #10B981;
+}
+
+body[data-theme="adult-dark"] .mhq-option-btn.wrong-pick {
+  background: #472017;
+  border-color: #FB923C;
+}
+
+body[data-theme="adult-dark"] .mhq-opt-arabic {
+  color: #F8FAFC;
+}
+
+body[data-theme="adult-dark"] .track-emoji {
+  background: #24344C;
+}
+
+body[data-theme="adult-dark"] .toast {
+  background: #0F172A;
+  color: #F8FAFC;
+  border: 2px solid #10B981;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* Responsif Tablet & Mobile */
+@media (max-width: 900px) {
+  .home-mini-stats-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quick-nav-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .browse-tabs {
+    grid-template-columns: 1fr;
+  }
+  .age-switcher-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .surah-juz-select {
+    width: 100%;
+  }
+  .track-actions {
+    flex-direction: column;
   }
 }

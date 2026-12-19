@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>SambungAyat — Game Puzzle Sambung Ayat Juz 30</title>
-  <meta name="description" content="Game Puzzle Sambung Ayat Interaktif Juz 30 untuk anak SD/MI dan SMP/MTs dengan audio murottal Syaikh Mishary Rashid Alafasy." />
+  <title>SambungAyat — Game Puzzle & Ujian Tahfidz 30 Juz Lengkap</title>
+  <meta name="description" content="Aplikasi edukasi Puzzle Sambung Ayat, Ujian Tasmi'/Munaqasyah (Mumtaz–Naqish), dan Muraja'ah 30 Juz Al-Qur'an lengkap untuk Anak, Remaja, dan Dewasa dengan audio Mishary Rashid Alafasy." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/style.css" />
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
 </head>
-<body data-font-size="large">
-  <!-- Dekorasi Latar Belakang Kartun Colorful -->
+<body data-font-size="large" data-theme="kids">
+  <!-- Dekorasi Latar Belakang (Adaptif sesuai tema Anak / Remaja / Dewasa) -->
   <div class="sky-backdrop" aria-hidden="true">
     <div class="sun-orb"></div>
     <svg class="cloud cloud-1" viewBox="0 0 180 80" fill="none">
@@ -24,7 +24,6 @@
     <svg class="mosque-hills" viewBox="0 0 1440 220" preserveAspectRatio="none">
       <path d="M0 165 Q360 110 720 155 T1440 140 L1440 220 L0 220 Z" fill="#86EFAC" fill-opacity="0.55"/>
       <path d="M0 185 Q420 135 860 175 T1440 165 L1440 220 L0 220 Z" fill="#4ADE80" fill-opacity="0.45"/>
-      <!-- Kubah Masjid Kartun Lembut di Sisi Kiri & Kanan -->
       <g fill="#34D399" fill-opacity="0.45">
         <path d="M90 180 C90 125 145 110 145 92 C145 110 200 125 200 180 Z"/>
         <rect x="65" y="120" width="16" height="65" rx="6"/>
@@ -38,29 +37,30 @@
         <circle cx="1338" cy="120" r="10"/>
       </g>
     </svg>
+    <div class="islamic-pattern-layer"></div>
   </div>
 
   <!-- Bilah Atas Global -->
   <header class="topbar" id="global-topbar">
     <button class="brand-chip" id="btn-brand-home" type="button" aria-label="Kembali ke Menu Utama">
       <span class="brand-icon" aria-hidden="true">🌙</span>
-      <span class="brand-text">Sambung<strong>Ayat</strong></span>
+      <span class="brand-text">Sambung<strong>Ayat</strong> <span class="brand-v2-tag">30 Juz</span></span>
     </button>
 
     <div class="topbar-actions">
-      <button class="player-pill" id="btn-edit-name" type="button" title="Ubah Nama Pemain">
+      <button class="player-pill" id="btn-edit-name" type="button" title="Ubah Nama & Profil">
         <span class="player-avatar" id="topbar-avatar" aria-hidden="true">🧒</span>
         <span class="player-name" id="topbar-player-name">Sahabat Qur'an</span>
         <span class="edit-pencil" aria-hidden="true">✏️</span>
       </button>
 
-      <div class="star-pill" title="Total Bintang Juz 30">
+      <div class="star-pill" title="Total Bintang 30 Juz">
         <span aria-hidden="true">⭐</span>
         <span id="topbar-total-stars">0</span>
       </div>
 
       <button class="icon-btn btn-yellow" id="btn-open-leaderboard" type="button" title="Papan Juara" aria-label="Papan Juara">🏆</button>
-      <button class="icon-btn btn-purple" id="btn-open-settings" type="button" title="Pengaturan" aria-label="Pengaturan">⚙️</button>
+      <button class="icon-btn btn-purple" id="btn-open-settings" type="button" title="Pengaturan & Tema" aria-label="Pengaturan">⚙️</button>
     </div>
   </header>
 
@@ -85,33 +85,46 @@
             <text x="90" y="69" text-anchor="middle" font-size="20" fill="#FEF08A">★</text>
           </svg>
         </div>
-        <h1 class="loading-title">SambungAyat</h1>
-        <p class="loading-sub" id="loading-status">Menyiapkan 37 Surah Juz 30...</p>
+        <h1 class="loading-title">SambungAyat 30 Juz</h1>
+        <p class="loading-sub" id="loading-status">Menyiapkan indeks 30 Juz (114 Surah / 6.236 Ayat)...</p>
         <div class="loading-bar"><div class="loading-fill"></div></div>
       </div>
     </section>
 
-    <!-- SCREEN 1: MENU UTAMA (TANPA LOGIN, LANGSUNG START) -->
+    <!-- SCREEN 1: MENU UTAMA -->
     <section class="screen" id="screen-home">
+      <!-- Pemilih Profil Usia / Tampilan (Anak, Remaja, Dewasa) -->
+      <div class="age-switcher-bar cartoon-card" aria-label="Pilih Profil Usia dan Tema">
+        <div class="age-switcher-label">
+          <span>👤 <strong>Mode Usia:</strong></span>
+          <small id="age-switcher-hint">Sesuaikan tampilan & jalur target</small>
+        </div>
+        <div class="age-pills" id="home-age-pills">
+          <button type="button" class="age-pill active" data-age="kids">🧸 Anak (SD)</button>
+          <button type="button" class="age-pill" data-age="teen">🎒 Remaja</button>
+          <button type="button" class="age-pill" data-age="adult">🕌 Dewasa</button>
+          <button type="button" class="age-pill age-pill-dark" id="btn-toggle-dark" title="Mode Gelap Mushaf">🌙 Gelap</button>
+        </div>
+      </div>
+
       <div class="hero-card cartoon-card">
         <div class="hero-grid">
+          <!-- Kolom Visual Kiri: Maskot untuk Anak, Emblem Mushaf & Pangkat untuk Remaja/Dewasa -->
           <div class="hero-mascot-col">
-            <div class="mascot-bubble" id="home-mascot-bubble">Assalamu'alaikum! Yuk sambung ayat Juz 30! 🌟</div>
-            <div class="mascot-stage float-gentle" aria-hidden="true">
+            <div class="mascot-bubble" id="home-mascot-bubble">Assalamu'alaikum! Yuk sambung ayat 30 Juz! 🌟</div>
+
+            <!-- Visual Mode Anak -->
+            <div class="mascot-stage float-gentle visual-kids-only" aria-hidden="true">
               <svg class="mascot-hero-svg" viewBox="0 0 220 220">
-                <!-- Bintang dekoratif -->
                 <circle cx="32" cy="48" r="9" fill="#FBBF24"/>
                 <circle cx="188" cy="42" r="7" fill="#F472B6"/>
                 <circle cx="195" cy="150" r="10" fill="#38BDF8"/>
-                <!-- Badan baju koko colorful -->
                 <path d="M52 195 C55 152 165 152 168 195 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="5"/>
                 <path d="M96 155 L110 175 L124 155" fill="#FEF08A" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
-                <!-- Kepala & Peci Kartun -->
                 <circle cx="110" cy="110" r="54" fill="#FDE68A" stroke="#D97706" stroke-width="5"/>
                 <path d="M56 85 C58 35 162 35 164 85 Z" fill="#10B981" stroke="#047857" stroke-width="5"/>
                 <rect x="52" y="76" width="116" height="18" rx="9" fill="#34D399" stroke="#047857" stroke-width="4"/>
                 <path d="M110 47 L114 58 L125 58 L116 64 L119 74 L110 68 L101 74 L104 64 L95 58 L106 58 Z" fill="#FDE047"/>
-                <!-- Wajah ceria -->
                 <circle cx="90" cy="110" r="8" fill="#1E293B"/>
                 <circle cx="93" cy="107" r="3" fill="white"/>
                 <circle cx="130" cy="110" r="8" fill="#1E293B"/>
@@ -119,26 +132,41 @@
                 <ellipse cx="75" cy="123" rx="9" ry="5.5" fill="#FB7185" fill-opacity="0.55"/>
                 <ellipse cx="145" cy="123" rx="9" ry="5.5" fill="#FB7185" fill-opacity="0.55"/>
                 <path d="M92 128 Q110 147 128 128" fill="none" stroke="#92400E" stroke-width="5.5" stroke-linecap="round"/>
-                <!-- Buku Mushaf kecil di tangan -->
                 <rect x="74" y="166" width="72" height="42" rx="8" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
                 <rect x="80" y="171" width="28" height="32" rx="4" fill="#FFFBEB"/>
                 <rect x="112" y="171" width="28" height="32" rx="4" fill="#FFFBEB"/>
                 <line x1="110" y1="168" x2="110" y2="206" stroke="#B45309" stroke-width="4"/>
               </svg>
             </div>
+
+            <!-- Visual Mode Remaja / Dewasa -->
+            <div class="emblem-stage visual-mature-only">
+              <div class="mushaf-emblem-card">
+                <div class="emblem-arabic arabic-text" dir="rtl" lang="ar">ٱلْقُرْآنُ ٱلْكَرِيمُ</div>
+                <div class="emblem-rank-badge" id="home-emblem-rank">🌱 Sahabat Qur'an</div>
+                <div class="emblem-meta">30 Juz • 114 Surah • 6.236 Ayat</div>
+                <div class="emblem-grade-strip">
+                  <span>Mumtaz</span> • <span>Jayyid Jiddan</span> • <span>Jayyid</span>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="hero-content-col">
-            <span class="badge-pill badge-sky">✨ Juz 30 • 37 Surah • Audio Mishary Alafasy</span>
-            <h1 class="hero-title">Game Puzzle<br><span class="title-accent">Sambung Ayat</span></h1>
-            <p class="hero-desc">
-              Susun potongan ayat Al-Qur'an dari <strong>kanan ke kiri</strong>, dengarkan murottal merdu, kumpulkan bintang, dan jadilah Juara Hafalan!
+            <span class="badge-pill badge-sky" id="home-hero-badge">✨ 30 Juz Lengkap • 114 Surah • Audio Mishary Alafasy</span>
+            <h1 class="hero-title" id="home-hero-title">Game Puzzle &amp;<br><span class="title-accent">Tahfidz 30 Juz</span></h1>
+            <p class="hero-desc" id="home-hero-desc">
+              Susun potongan ayat dari <strong>kanan ke kiri</strong>, ikuti <strong>Ujian Tasmi' (Mumtaz – Naqish)</strong>, dan jaga hafalan 1–30 Juz untuk Anak, Remaja, hingga Dewasa.
             </p>
 
             <div class="hero-cta-group">
               <button class="btn-cartoon btn-green btn-xl" id="btn-start-play" type="button">
                 <span class="btn-ico">🚀</span>
-                <span>Mulai Bermain!</span>
+                <span>Pilih Juz &amp; Target</span>
+              </button>
+              <button class="btn-cartoon btn-sky btn-lg" id="btn-open-exam" type="button">
+                <span class="btn-ico">🎓</span>
+                <span>Ujian Tasmi'</span>
               </button>
               <button class="btn-cartoon btn-purple btn-lg" id="btn-open-multiplayer" type="button">
                 <span class="btn-ico">👥</span>
@@ -150,18 +178,23 @@
               </button>
             </div>
 
-            <div class="home-mini-stats">
-              <div class="mini-stat-box stat-yellow">
-                <span class="mini-stat-val" id="home-stars">0 / 333</span>
-                <span class="mini-stat-lbl">⭐ Bintang</span>
-              </div>
+            <div class="home-mini-stats home-mini-stats-4">
               <div class="mini-stat-box stat-green">
-                <span class="mini-stat-val" id="home-surahs-done">0 / 37</span>
-                <span class="mini-stat-lbl">📖 Surah Selesai</span>
+                <span class="mini-stat-val" id="home-surahs-done">0 / 114</span>
+                <span class="mini-stat-lbl">📖 Surah Lulus</span>
+              </div>
+              <div class="mini-stat-box stat-yellow">
+                <span class="mini-stat-val" id="home-juz-done">0 / 30</span>
+                <span class="mini-stat-lbl">📚 Juz Tuntas</span>
               </div>
               <div class="mini-stat-box stat-purple">
-                <span class="mini-stat-val" id="home-best-score">0</span>
-                <span class="mini-stat-lbl">🏆 Skor Tertinggi</span>
+                <span class="mini-stat-val" id="home-avg-grade">--</span>
+                <span class="mini-stat-lbl">🏅 Predikat</span>
+              </div>
+              <div class="mini-stat-box stat-sky" id="home-visitor-card" title="Deduplikasi 1 IP = 1 Pengunjung Unik (Baru vs Lama)">
+                <span class="mini-stat-val" id="home-visitor-count">...</span>
+                <span class="mini-stat-lbl" id="home-visitor-label">👤 Pengunjung Unik</span>
+                <span class="mini-stat-sub" id="home-visitor-sub">Baru: - • Lama: -</span>
               </div>
             </div>
           </div>
@@ -169,58 +202,112 @@
       </div>
 
       <!-- Tombol Menu Bawah Cepat -->
-      <div class="quick-nav-grid">
+      <div class="quick-nav-grid quick-nav-grid-5">
+        <button class="nav-tile tile-orange" id="btn-home-murajaah" type="button">
+          <span class="tile-emoji">🔁</span>
+          <span class="tile-title">Muraja'ah Pintar</span>
+          <span class="tile-sub" id="home-murajaah-sub">0 ayat perlu diulang</span>
+        </button>
         <button class="nav-tile tile-blue" id="btn-home-progress" type="button">
           <span class="tile-emoji">📊</span>
-          <span class="tile-title">Progres Hafalan</span>
-          <span class="tile-sub">Lihat bintang 37 surah</span>
+          <span class="tile-title">Progres 30 Juz</span>
+          <span class="tile-sub">Rapor &amp; Jenjang Tahfidz</span>
         </button>
         <button class="nav-tile tile-yellow" id="btn-home-leaderboard" type="button">
           <span class="tile-emoji">🏆</span>
           <span class="tile-title">Papan Juara</span>
-          <span class="tile-sub">Skor terbaik pemain</span>
+          <span class="tile-sub">Skor &amp; Predikat Terbaik</span>
         </button>
         <button class="nav-tile tile-pink" id="btn-home-howto" type="button">
           <span class="tile-emoji">💡</span>
-          <span class="tile-title">Cara Bermain</span>
-          <span class="tile-sub">Panduan cepat RTL</span>
+          <span class="tile-title">Panduan &amp; Nilai</span>
+          <span class="tile-sub">Aturan RTL &amp; Mumtaz</span>
         </button>
         <button class="nav-tile tile-purple" id="btn-home-settings" type="button">
           <span class="tile-emoji">⚙️</span>
           <span class="tile-title">Pengaturan</span>
-          <span class="tile-sub">Audio & ukuran huruf</span>
+          <span class="tile-sub">Tema, Audio &amp; Huruf</span>
         </button>
       </div>
     </section>
 
-    <!-- SCREEN 2: PILIH SURAH JUZ 30 -->
+    <!-- SCREEN 2: PILIH MATERI (JALUR TARGET / 30 JUZ / 114 SURAH) -->
     <section class="screen" id="screen-surahs">
       <div class="screen-header">
         <button class="btn-cartoon btn-white btn-sm" id="btn-surah-back" type="button">⬅️ Menu</button>
         <div class="screen-title-wrap">
-          <h2 class="screen-title">Pilih Surah Juz 30</h2>
-          <p class="screen-sub">37 Surah • Pilih surah yang ingin kamu latih</p>
+          <h2 class="screen-title" id="browse-screen-title">Pilih Target &amp; 30 Juz</h2>
+          <p class="screen-sub" id="browse-screen-sub">Pilih berdasarkan jenjang hafalan, nomor Juz (1–30), atau 114 Surah lengkap</p>
         </div>
       </div>
 
-      <div class="filter-bar cartoon-card">
-        <div class="search-wrap">
-          <span class="search-ico" aria-hidden="true">🔍</span>
-          <input type="search" id="surah-search-input" class="search-input" placeholder="Cari surah (misal: Al-Ikhlas, An-Naba, Al-Falaq)..." autocomplete="off" />
+      <!-- Tab Utama: Jalur Target | 30 Juz | 114 Surah -->
+      <div class="browse-tabs cartoon-card">
+        <button class="browse-tab active" data-browse-tab="tracks" type="button">🎯 Jalur Target</button>
+        <button class="browse-tab" data-browse-tab="juzs" type="button">📚 30 Juz (1–30)</button>
+        <button class="browse-tab" data-browse-tab="surahs" type="button">📖 114 Surah</button>
+      </div>
+
+      <!-- Panel A: Jalur Target Kurikulum (Dasar / Menengah / 5-20 Juz / Tuntas 30 Juz) -->
+      <div id="browse-panel-tracks">
+        <div class="tracks-tier-section">
+          <h3 class="tier-heading">🌱 Dasar / Persiapan <small>(Surah-surah pendek, makhraj &amp; tajwid dasar)</small></h3>
+          <div class="tracks-grid" id="tracks-grid-dasar"></div>
         </div>
-        <div class="sort-pills">
-          <button class="pill-toggle active" id="btn-sort-short" type="button">An-Nas ➔ An-Naba'</button>
-          <button class="pill-toggle" id="btn-sort-mushaf" type="button">An-Naba' ➔ An-Nas</button>
+        <div class="tracks-tier-section">
+          <h3 class="tier-heading">🌟 Menengah <small>(Juz 'Amma, Juz Tabarak, hingga target 5, 10, 15, 20 Juz)</small></h3>
+          <div class="tracks-grid" id="tracks-grid-menengah"></div>
+        </div>
+        <div class="tracks-tier-section">
+          <h3 class="tier-heading">👑 Tuntas / Hafizh <small>(30 Juz Penuh — 114 Surah / 6.236 Ayat)</small></h3>
+          <div class="tracks-grid" id="tracks-grid-tuntas"></div>
         </div>
       </div>
 
-      <div class="surah-grid" id="surah-grid"></div>
+      <!-- Panel B: Daftar 30 Juz -->
+      <div id="browse-panel-juzs" hidden>
+        <div class="filter-bar cartoon-card">
+          <div class="juz-order-label">Pilih salah satu dari <strong>30 Juz Al-Qur'an</strong> untuk latihan surah atau Ujian Tasmi' per Juz:</div>
+          <div class="sort-pills">
+            <button class="pill-toggle active" id="btn-juz-desc" type="button">Juz 30 ➔ Juz 1</button>
+            <button class="pill-toggle" id="btn-juz-asc" type="button">Juz 1 ➔ Juz 30</button>
+          </div>
+        </div>
+        <div class="juz-grid" id="juz-grid"></div>
+      </div>
+
+      <!-- Panel C: Daftar 114 Surah -->
+      <div id="browse-panel-surahs" hidden>
+        <div class="filter-bar cartoon-card">
+          <div class="search-wrap">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="surah-search-input" class="search-input" placeholder="Cari surah 1–114 (Al-Baqarah, Yasin, Al-Mulk, An-Nas)..." autocomplete="off" />
+          </div>
+          <select id="surah-juz-filter" class="mp-select surah-juz-select" aria-label="Filter berdasarkan Juz">
+            <option value="all">Semua Juz (1–30)</option>
+          </select>
+          <div class="sort-pills">
+            <button class="pill-toggle active" id="btn-sort-short" type="button">An-Nas ➔ Al-Fatihah</button>
+            <button class="pill-toggle" id="btn-sort-mushaf" type="button">Al-Fatihah ➔ An-Nas</button>
+          </div>
+        </div>
+
+        <div class="active-filter-banner" id="active-surah-filter-banner" hidden>
+          <span id="active-surah-filter-text">Menampilkan Juz 30</span>
+          <div class="active-filter-actions">
+            <button class="btn-cartoon btn-sky btn-xs" id="btn-filter-start-exam" type="button">🎓 Ujian Tasmi' Cakupan Ini</button>
+            <button class="btn-cartoon btn-white btn-xs" id="btn-filter-reset" type="button">✖️ Semua 114 Surah</button>
+          </div>
+        </div>
+
+        <div class="surah-grid" id="surah-grid"></div>
+      </div>
     </section>
 
-    <!-- SCREEN 3: PILIH LEVEL -->
+    <!-- SCREEN 3: PILIH LEVEL SURAH -->
     <section class="screen" id="screen-levels">
       <div class="screen-header">
-        <button class="btn-cartoon btn-white btn-sm" id="btn-level-back" type="button">⬅️ Pilih Surah</button>
+        <button class="btn-cartoon btn-white btn-sm" id="btn-level-back" type="button">⬅️ Kembali</button>
         <div class="screen-title-wrap">
           <h2 class="screen-title" id="level-surah-title">QS. Al-Ikhlas</h2>
           <p class="screen-sub" id="level-surah-meta">Memurnikan Keesaan Allah • 4 Ayat</p>
@@ -232,16 +319,116 @@
         <div class="surah-banner-badges">
           <span class="badge-pill badge-green" id="level-surah-number">Surah ke-112</span>
           <span class="badge-pill badge-yellow" id="level-surah-stars">⭐ 0 / 9 Bintang</span>
-          <span class="badge-pill badge-sky" id="level-surah-type">Makkiyah</span>
+          <span class="badge-pill badge-sky" id="level-surah-juz">Juz 30</span>
+          <span class="badge-pill badge-purple" id="level-surah-grade" hidden>Predikat: -</span>
+        </div>
+
+        <!-- Pemilih Bagian Juz untuk surah panjang lintas Juz (mis. Al-Baqarah Juz 1, 2, 3) -->
+        <div class="juz-slice-bar" id="level-juz-slice-bar" hidden>
+          <span class="juz-slice-label">📑 Fokus Bagian Juz:</span>
+          <div class="juz-slice-pills" id="level-juz-slice-pills"></div>
         </div>
       </div>
 
       <div class="level-grid" id="level-grid"></div>
     </section>
 
-    <!-- SCREEN 4: LAYAR PUZZLE (INTI PERMAINAN) -->
+    <!-- SCREEN 3B: UJIAN TASMI' / MUNAQASYAH -->
+    <section class="screen" id="screen-exam">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-exam-back" type="button">⬅️ Menu</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">🎓 Ujian Tasmi' &amp; Munaqasyah</h2>
+          <p class="screen-sub">Uji ketelitian, kelancaran, &amp; sambung ayat lintas Juz dengan penilaian Mumtaz – Naqish</p>
+        </div>
+      </div>
+
+      <div class="cartoon-card exam-setup-card">
+        <div class="mp-section-block">
+          <label class="mp-label" for="exam-scope-select">1. Pilih Target Juz / Kurikulum Ujian</label>
+          <select id="exam-scope-select" class="mp-select"></select>
+        </div>
+
+        <div class="mp-section-block" id="exam-single-juz-wrap" hidden>
+          <label class="mp-label" for="exam-single-juz-select">Pilih Nomor Juz (1 – 30)</label>
+          <select id="exam-single-juz-select" class="mp-select"></select>
+        </div>
+
+        <div class="mp-section-block mp-select-grid">
+          <div>
+            <label class="mp-label" for="exam-mode-select">2. Jenis Soal Ujian</label>
+            <select id="exam-mode-select" class="mp-select">
+              <option value="mixed">🔀 Campuran (Susun Ayat + Sambung Ayat MHQ)</option>
+              <option value="continue">📜 Sambung Ayat Berikutnya (Gaya MHQ)</option>
+              <option value="arrange">🧩 Susun Potongan Ayat (Ketelitian Lafaz)</option>
+            </select>
+          </div>
+          <div>
+            <label class="mp-label" for="exam-count-select">3. Jumlah Soal</label>
+            <select id="exam-count-select" class="mp-select">
+              <option value="5">⚡ 5 Soal (Tasmi' Kilat)</option>
+              <option value="10" selected>📘 10 Soal (Munaqasyah Standar)</option>
+              <option value="15">👑 15 Soal (Ujian Komprehensif)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mp-section-block">
+          <label class="mp-label">4. Tingkat Tantangan Ujian</label>
+          <div class="mp-count-row" id="exam-level-row">
+            <button type="button" class="pill-toggle" data-exam-lvl="mudah">🌱 Dasar (Longgar)</button>
+            <button type="button" class="pill-toggle active" data-exam-lvl="lumayan">🌟 Menengah (Standar)</button>
+            <button type="button" class="pill-toggle" data-exam-lvl="sulit_banget">🔥 Ketat (Hafizh)</button>
+          </div>
+        </div>
+
+        <!-- Panduan Predikat Penilaian Tahfidz -->
+        <div class="grade-scale-box">
+          <div class="grade-scale-title">📋 Standar Penilaian Ujian Tahfidz (0–100)</div>
+          <div class="grade-scale-grid">
+            <span class="grade-chip grade-mumtaz"><strong>Mumtaz</strong> (90–100)</span>
+            <span class="grade-chip grade-jayyid-jiddan"><strong>Jayyid Jiddan</strong> (80–89)</span>
+            <span class="grade-chip grade-jayyid"><strong>Jayyid</strong> (70–79)</span>
+            <span class="grade-chip grade-maqbul"><strong>Maqbul/Hasbuk</strong> (60–69)</span>
+            <span class="grade-chip grade-naqish"><strong>Naqish</strong> (50–59)</span>
+          </div>
+        </div>
+
+        <button class="btn-cartoon btn-green btn-xl full-width" id="btn-start-exam" type="button">
+          <span>🎓</span>
+          <span>Mulai Ujian Tasmi' Sekarang!</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3C: MURAJA'AH PINTAR -->
+    <section class="screen" id="screen-murajaah">
+      <div class="screen-header">
+        <button class="btn-cartoon btn-white btn-sm" id="btn-murajaah-back" type="button">⬅️ Menu</button>
+        <div class="screen-title-wrap">
+          <h2 class="screen-title">🔁 Muraja'ah Pintar</h2>
+          <p class="screen-sub">Ulangi ayat-ayat yang sempat keliru atau berpredikat Naqish/Maqbul hingga mutqin</p>
+        </div>
+      </div>
+
+      <div class="cartoon-card murajaah-card">
+        <div class="murajaah-head-row">
+          <div>
+            <strong id="murajaah-count-title">0 Ayat dalam Antrean Muraja'ah</strong>
+            <p class="murajaah-hint">Ayat yang salah saat latihan atau ujian otomatis masuk ke sini dan akan terhapus bila berhasil dijawab benar dengan lancar.</p>
+          </div>
+          <div class="murajaah-actions">
+            <button class="btn-cartoon btn-green btn-md" id="btn-start-murajaah" type="button">🔁 Mulai Muraja'ah</button>
+            <button class="btn-cartoon btn-white btn-sm" id="btn-clear-murajaah" type="button">🧹 Kosongkan</button>
+          </div>
+        </div>
+        <div class="murajaah-list" id="murajaah-list"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: LAYAR PUZZLE & UJIAN (INTI PERMAINAN) -->
     <section class="screen" id="screen-puzzle">
-      <!-- Live Scoreboard Strip (Muncul hanya pada Mode Multiplayer) -->
+      <!-- Live Scoreboard Strip (Multiplayer) -->
       <div class="mp-live-bar cartoon-card" id="mp-live-bar" hidden></div>
 
       <!-- Header Puzzle -->
@@ -252,7 +439,8 @@
             <div class="hud-surah-name" id="hud-surah-name">Al-Ikhlas</div>
             <div class="hud-ayah-badge">
               <span id="hud-level-badge" class="mini-badge">Mudah</span>
-              <span id="hud-question-num">Soal 1/4</span>
+              <span id="hud-juz-badge" class="mini-badge mini-badge-juz">Juz 30</span>
+              <span id="hud-question-num">Soal 1/5</span>
               <span id="hud-ayah-label">Ayat 1</span>
             </div>
           </div>
@@ -305,37 +493,50 @@
         </div>
       </div>
 
-      <!-- AREA JAWABAN (RTL: KANAN KE KIRI) -->
-      <div class="answer-board cartoon-card">
-        <div class="board-header">
-          <span class="board-title">🧩 Area Jawaban</span>
-          <span class="rtl-guide-pill">⬅️ Susun dari <strong>KANAN</strong> ke <strong>KIRI</strong></span>
+      <!-- MODE A: SUSUN POTONGAN AYAT (RTL) -->
+      <div id="arrange-board-wrap">
+        <div class="answer-board cartoon-card">
+          <div class="board-header">
+            <span class="board-title">🧩 Area Jawaban</span>
+            <span class="rtl-guide-pill">⬅️ Susun dari <strong>KANAN</strong> ke <strong>KIRI</strong></span>
+          </div>
+          <div class="answer-slots-rtl" id="answer-slots" dir="rtl" lang="ar" aria-label="Area slot jawaban dari kanan ke kiri"></div>
         </div>
-        <div class="answer-slots-rtl" id="answer-slots" dir="rtl" lang="ar" aria-label="Area slot jawaban dari kanan ke kiri"></div>
+
+        <div class="bank-board cartoon-card">
+          <div class="board-header">
+            <span class="board-title">🎴 Potongan Ayat (Seret atau Ketuk!)</span>
+            <button class="btn-link-reset" id="btn-reset-slots" type="button">🔄 Kosongkan Slot</button>
+          </div>
+          <div class="pieces-bank-rtl" id="pieces-bank" dir="rtl" lang="ar" aria-label="Bank potongan ayat acak"></div>
+        </div>
+
+        <div class="puzzle-footer-actions">
+          <button class="btn-cartoon btn-green btn-xl full-width" id="btn-check-answer" type="button">
+            <span>✅</span>
+            <span>Periksa Jawaban</span>
+          </button>
+        </div>
       </div>
 
-      <!-- BANK POTONGAN AYAT -->
-      <div class="bank-board cartoon-card">
-        <div class="board-header">
-          <span class="board-title">🎴 Potongan Ayat (Seret atau Ketuk!)</span>
-          <button class="btn-link-reset" id="btn-reset-slots" type="button">🔄 Kosongkan Slot</button>
+      <!-- MODE B: SAMBUNG AYAT BERIKUTNYA (GAYA MHQ / TASMI') -->
+      <div id="continue-board-wrap" hidden>
+        <div class="mhq-prompt-card cartoon-card">
+          <div class="board-header">
+            <span class="board-title">📜 Ayat Pancingan — Pilih Kelanjutan Ayat Berikutnya</span>
+            <span class="rtl-guide-pill" id="mhq-prompt-meta">QS. Al-Mulk : Ayat 1</span>
+          </div>
+          <div class="mhq-prompt-arabic arabic-text" id="mhq-prompt-arabic" dir="rtl" lang="ar"></div>
         </div>
-        <div class="pieces-bank-rtl" id="pieces-bank" dir="rtl" lang="ar" aria-label="Bank potongan ayat acak"></div>
+
+        <div class="mhq-options-grid" id="mhq-options-grid"></div>
       </div>
 
       <!-- Umpan Balik Inline -->
       <div class="feedback-banner" id="puzzle-feedback" role="status" aria-live="polite" hidden></div>
-
-      <!-- Tombol Aksi Bawah -->
-      <div class="puzzle-footer-actions">
-        <button class="btn-cartoon btn-green btn-xl full-width" id="btn-check-answer" type="button">
-          <span>✅</span>
-          <span>Periksa Jawaban</span>
-        </button>
-      </div>
     </section>
 
-    <!-- SCREEN 5: HASIL PERMAINAN -->
+    <!-- SCREEN 5: HASIL PERMAINAN & RAPOR TAHFIDZ -->
     <section class="screen" id="screen-result">
       <div class="result-card cartoon-card">
         <div class="result-stars" id="result-stars" aria-label="Perolehan bintang">
@@ -344,11 +545,40 @@
           <span class="big-star">⭐</span>
         </div>
 
+        <!-- Badge Predikat Ujian Tahfidz (Mumtaz s.d. Naqish) -->
+        <div class="result-grade-banner" id="result-grade-banner">
+          <div class="grade-arab arabic-text" dir="rtl" lang="ar" id="result-grade-arab">مُمْتَاز</div>
+          <div class="grade-main-label" id="result-grade-label">Mumtaz</div>
+          <div class="grade-nilai-pill" id="result-nilai-pill">Nilai: 96 / 100</div>
+          <div class="grade-desc" id="result-grade-desc">Sangat kuat, kesalahan sangat minim &amp; lancar.</div>
+        </div>
+
         <h2 class="result-title" id="result-title">MasyaAllah, Hebat Sekali!</h2>
         <p class="result-sub" id="result-sub">Kamu menyelesaikan QS. Al-Ikhlas (Level Mudah)</p>
 
+        <!-- Rincian 3 Aspek Penilaian Tahfidz -->
+        <div class="breakdown-card">
+          <div class="breakdown-row">
+            <span>🎯 Ketelitian Susunan / Hafalan</span>
+            <strong id="bd-ketelitian-val">100%</strong>
+          </div>
+          <div class="bd-track"><div class="bd-fill bd-green" id="bd-ketelitian-bar" style="width:100%"></div></div>
+
+          <div class="breakdown-row">
+            <span>🧠 Kemandirian (Tanpa Bantuan)</span>
+            <strong id="bd-kemandirian-val">100%</strong>
+          </div>
+          <div class="bd-track"><div class="bd-fill bd-sky" id="bd-kemandirian-bar" style="width:100%"></div></div>
+
+          <div class="breakdown-row">
+            <span>⚡ Kelancaran &amp; Respons</span>
+            <strong id="bd-kelancaran-val">100%</strong>
+          </div>
+          <div class="bd-track"><div class="bd-fill bd-purple" id="bd-kelancaran-bar" style="width:100%"></div></div>
+        </div>
+
         <div class="result-score-badge">
-          <span class="score-caption">TOTAL SKOR</span>
+          <span class="score-caption">TOTAL SKOR POIN</span>
           <span class="score-big-number" id="result-score">0</span>
         </div>
 
@@ -367,10 +597,20 @@
           </div>
         </div>
 
+        <!-- Refleksi Tahsin & Kelancaran Lisan (Mandiri / Guru / Orang Tua) -->
+        <div class="tahsin-box" id="result-tahsin-box">
+          <div class="tahsin-title">🎙️ Catatan Kelancaran &amp; Tahsin Lisan (Opsional — untuk Guru / Mandiri)</div>
+          <div class="tahsin-pills" id="result-tahsin-pills">
+            <button type="button" class="pill-toggle" data-tahsin="lancar_tajwid">✅ Lancar &amp; Tajwid Baik</button>
+            <button type="button" class="pill-toggle" data-tahsin="perlu_tahsin">📝 Lancar, Perlu Tahsin</button>
+            <button type="button" class="pill-toggle" data-tahsin="perlu_ulang">🔁 Perlu Muraja'ah Lisan</button>
+          </div>
+        </div>
+
         <div class="unlock-notice" id="result-unlock-notice" hidden></div>
 
         <div class="result-review-box" id="result-review-box" hidden>
-          <h3>📖 Yuk Muraja'ah Ayat yang Tadi Sempat Keliru:</h3>
+          <h3>📖 Ayat untuk Muraja'ah (otomatis masuk Antrean Muraja'ah):</h3>
           <div id="result-review-list"></div>
         </div>
 
@@ -383,38 +623,43 @@
             <span>🔄</span>
             <span>Main Lagi</span>
           </button>
+          <button class="btn-cartoon btn-purple btn-md" id="btn-result-copy-report" type="button">
+            <span>📋</span>
+            <span>Salin Rapor</span>
+          </button>
           <button class="btn-cartoon btn-yellow btn-md" id="btn-result-leaderboard" type="button">
             <span>🏆</span>
-            <span>Lihat Papan Juara</span>
+            <span>Papan Juara</span>
           </button>
           <button class="btn-cartoon btn-white btn-md" id="btn-result-surahs" type="button">
-            <span>📖</span>
-            <span>Pilih Surah Lain</span>
+            <span>📚</span>
+            <span>Pilih Juz / Surah</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 6: PROGRES HAFALAN -->
+    <!-- SCREEN 6: PROGRES HAFALAN & RAPOR 30 JUZ -->
     <section class="screen" id="screen-progress">
       <div class="screen-header">
         <button class="btn-cartoon btn-white btn-sm" id="btn-progress-back" type="button">⬅️ Menu</button>
         <div class="screen-title-wrap">
-          <h2 class="screen-title">Progres Juz 30</h2>
-          <p class="screen-sub">Pantau perkembangan hafalan seluruh 37 surah</p>
+          <h2 class="screen-title">📊 Progres &amp; Rapor 30 Juz</h2>
+          <p class="screen-sub">Pantau tingkatan hafalan, ketuntasan 30 Juz, 114 Surah, dan riwayat Ujian Tasmi'</p>
         </div>
       </div>
 
       <div class="progress-summary cartoon-card">
         <div class="prog-ring-row">
           <div>
-            <div class="prog-big-label">Pencapaian Juz 30</div>
+            <div class="prog-rank-pill" id="prog-rank-badge">🌱 Sahabat Qur'an</div>
+            <div class="prog-big-label" id="prog-rank-tier">Dasar / Persiapan</div>
             <div class="prog-big-num" id="prog-percent">0%</div>
-            <p class="prog-detail" id="prog-detail-text">0 dari 37 surah telah lulus minimal level Mudah</p>
+            <p class="prog-detail" id="prog-detail-text">0 dari 114 surah lulus • 0 dari 30 Juz tuntas</p>
           </div>
           <div class="prog-star-counter">
             <span class="prog-star-ico">⭐</span>
-            <span id="prog-stars-total">0 / 333</span>
+            <span id="prog-stars-total">0 / 1026</span>
           </div>
         </div>
         <div class="big-progress-track">
@@ -422,7 +667,15 @@
         </div>
       </div>
 
-      <div class="progress-list" id="progress-list"></div>
+      <div class="browse-tabs cartoon-card">
+        <button class="browse-tab active" data-prog-tab="juzs" type="button">📚 Peta 30 Juz</button>
+        <button class="browse-tab" data-prog-tab="exams" type="button">🎓 Riwayat Ujian Tasmi'</button>
+        <button class="browse-tab" data-prog-tab="surahs" type="button">📖 Detail 114 Surah</button>
+      </div>
+
+      <div class="progress-juz-grid" id="progress-juz-grid"></div>
+      <div class="exam-history-list" id="progress-exam-list" hidden></div>
+      <div class="progress-list" id="progress-list" hidden></div>
     </section>
 
     <!-- SCREEN 7: LEADERBOARD / PAPAN JUARA -->
@@ -431,16 +684,17 @@
         <button class="btn-cartoon btn-white btn-sm" id="btn-lb-back" type="button">⬅️ Kembali</button>
         <div class="screen-title-wrap">
           <h2 class="screen-title">🏆 Papan Juara</h2>
-          <p class="screen-sub">Skor tertinggi pemain di perangkat ini (bisa main bergantian bersama teman/keluarga!)</p>
+          <p class="screen-sub">Skor &amp; predikat tertinggi di perangkat ini (cocok untuk lomba kelas &amp; keluarga!)</p>
         </div>
       </div>
 
       <div class="cartoon-card lb-card">
         <div class="lb-filter-row">
-          <button class="pill-toggle active" data-lb-filter="all" type="button">Semua Level</button>
+          <button class="pill-toggle active" data-lb-filter="all" type="button">Semua</button>
           <button class="pill-toggle" data-lb-filter="mudah" type="button">Mudah</button>
           <button class="pill-toggle" data-lb-filter="lumayan" type="button">Lumayan</button>
           <button class="pill-toggle" data-lb-filter="sulit_banget" type="button">Sulit Banget</button>
+          <button class="pill-toggle" data-lb-filter="exam" type="button">Ujian Tasmi'</button>
         </div>
 
         <div class="lb-table-wrap" id="leaderboard-list"></div>
@@ -457,36 +711,72 @@
       <div class="screen-header">
         <button class="btn-cartoon btn-white btn-sm" id="btn-settings-back" type="button">⬅️ Kembali</button>
         <div class="screen-title-wrap">
-          <h2 class="screen-title">⚙️ Pengaturan</h2>
-          <p class="screen-sub">Sesuaikan kenyamanan belajar & tampilan teks Arab</p>
+          <h2 class="screen-title">⚙️ Pengaturan &amp; Tema Usia</h2>
+          <p class="screen-sub">Sesuaikan kenyamanan tampilan untuk Anak, Remaja, atau Dewasa</p>
         </div>
       </div>
 
       <div class="settings-stack">
         <div class="cartoon-card setting-group">
-          <h3>🔊 Suara & Audio</h3>
+          <h3>🎨 Profil Usia &amp; Tema Tampilan</h3>
+          <div class="theme-cards-grid" id="settings-theme-selector">
+            <button type="button" class="theme-opt-card active" data-theme-choice="kids">
+              <span class="theme-opt-ico">🧸</span>
+              <strong>Anak (SD/MI)</strong>
+              <small>Kartun ceria &amp; ramah anak</small>
+            </button>
+            <button type="button" class="theme-opt-card" data-theme-choice="teen">
+              <span class="theme-opt-ico">🎒</span>
+              <strong>Remaja (SMP/SMA)</strong>
+              <small>Modern vibrant &amp; kompetitif</small>
+            </button>
+            <button type="button" class="theme-opt-card" data-theme-choice="adult">
+              <span class="theme-opt-ico">🕌</span>
+              <strong>Dewasa (Mushaf)</strong>
+              <small>Krem hangat, tenang &amp; fokus</small>
+            </button>
+            <button type="button" class="theme-opt-card" data-theme-choice="adult-dark">
+              <span class="theme-opt-ico">🌙</span>
+              <strong>Mode Gelap</strong>
+              <small>Nyaman muraja'ah malam</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="cartoon-card setting-group">
+          <h3>🔊 Suara &amp; Audio</h3>
           <label class="setting-row">
             <div>
               <strong>Audio Murottal (Mishary Rashid Alafasy)</strong>
-              <small>Putar bacaan ayat otomatis setelah jawaban benar</small>
+              <small>Putar bacaan ayat otomatis setelah jawaban benar (seluruh 30 Juz)</small>
             </div>
             <input type="checkbox" class="toggle-switch" id="set-murottal" checked />
           </label>
           <label class="setting-row">
             <div>
-              <strong>Efek Suara Kartun (SFX)</strong>
-              <small>Suara klik kartu, jawaban benar, dan bintang</small>
+              <strong>Efek Suara Game (SFX)</strong>
+              <small>Suara umpan balik saat menyusun kartu &amp; selesai soal</small>
             </div>
             <input type="checkbox" class="toggle-switch" id="set-sfx" checked />
           </label>
+          <div class="setting-row vertical">
+            <div>
+              <strong>Gaya Efek Suara</strong>
+              <small>Pilih suara ceria untuk anak atau halus tenang untuk remaja/dewasa</small>
+            </div>
+            <div class="size-selector" id="sfx-style-selector">
+              <button type="button" class="pill-toggle active" data-sfx-style="cartoon">🎈 Kartun Ceria</button>
+              <button type="button" class="pill-toggle" data-sfx-style="subtle">🍃 Halus Tenang</button>
+            </div>
+          </div>
         </div>
 
         <div class="cartoon-card setting-group">
-          <h3>🔤 Tampilan Teks Arab & Bantuan</h3>
+          <h3>🔤 Tampilan Teks Arab &amp; Bantuan</h3>
           <div class="setting-row vertical">
             <div>
               <strong>Ukuran Huruf Arab</strong>
-              <small>Atur ukuran agar harakat mudah dibaca di HP/tablet</small>
+              <small>Atur ukuran agar harakat mudah dibaca di HP, tablet, maupun desktop</small>
             </div>
             <div class="size-selector" id="font-size-selector">
               <button type="button" class="pill-toggle" data-size="normal">Normal</button>
@@ -507,28 +797,28 @@
           <label class="setting-row">
             <div>
               <strong>Timer Hitung Mundur</strong>
-              <small>Aktifkan batas waktu per soal untuk tantangan & bonus kecepatan</small>
+              <small>Matikan untuk mode latihan santai tanpa tekanan waktu</small>
             </div>
             <input type="checkbox" class="toggle-switch" id="set-timer" checked />
           </label>
 
           <label class="setting-row">
             <div>
-              <strong>Mode Guru (Buka Semua Level)</strong>
-              <small>Membuka langsung level Lumayan & Sulit Banget untuk latihan kelas</small>
+              <strong>Mode Guru / Dewasa (Buka Semua Level)</strong>
+              <small>Membuka langsung level Lumayan &amp; Sulit Banget di seluruh 114 Surah</small>
             </div>
             <input type="checkbox" class="toggle-switch" id="set-unlock-all" />
           </label>
         </div>
 
         <div class="cartoon-card setting-group">
-          <h3>📚 Sumber Rujukan Al-Qur'an & Audio</h3>
+          <h3>📚 Sumber Rujukan Al-Qur'an 30 Juz &amp; Audio</h3>
           <ul class="source-list">
-            <li><strong>Teks Arab:</strong> Tanzil Uthmani terverifikasi (via AlQuran.cloud API — <code>quran-uthmani</code>), telah diverifikasi <em>round-trip</em> 100% pada 37 surah (564 ayat) Juz 30.</li>
+            <li><strong>Teks Arab:</strong> Tanzil Uthmani terverifikasi (via AlQuran.cloud API — <code>quran-uthmani</code>), diverifikasi <em>round-trip</em> 100% pada <strong>30 Juz / 114 Surah / 6.236 Ayat</strong>.</li>
             <li><strong>Terjemahan:</strong> Terjemahan Bahasa Indonesia Kementerian Agama RI (<code>id.indonesian</code>).</li>
             <li><strong>Audio Murottal:</strong> Syaikh Mishary Rashid Alafasy (Islamic Network CDN &amp; EveryAyah 128kbps).</li>
           </ul>
-          <p class="source-note">Catatan: Teks Al-Qur'an diimpor langsung dari sumber resmi dan tidak ditulis atau diubah oleh AI generatif.</p>
+          <p class="source-note">Catatan: Seluruh 6.236 ayat diimpor langsung secara programatik dari sumber resmi dan tidak pernah ditulis atau diubah oleh AI generatif.</p>
         </div>
 
         <div class="cartoon-card setting-group">
@@ -537,7 +827,7 @@
             🎓 <strong>Gratis 100% untuk Pendidikan (Non-Komersial)</strong>
           </p>
           <ul class="source-list">
-            <li>Bebas digunakan dan dibagikan secara <strong>gratis</strong> untuk belajar-mengajar di SD/MI, SMP/MTs, TPQ/TPA, madrasah, pesantren, dan keluarga.</li>
+            <li>Bebas digunakan dan dibagikan secara <strong>gratis</strong> untuk belajar-mengajar di SD/MI, SMP/MTs, SMA/MA, TPQ/TPA, madrasah, pesantren, dan keluarga.</li>
             <li>Wajib mencantumkan kredit <strong>Created By Santridev.com</strong> dan tidak diperjualbelikan tanpa izin tertulis.</li>
             <li>Dilarang mengubah keutuhan teks Al-Qur'an dari sumber resmi terverifikasi.</li>
           </ul>
@@ -545,22 +835,21 @@
 
         <div class="cartoon-card setting-group danger-zone">
           <h3>🧹 Data Lokal Perangkat</h3>
-          <button class="btn-cartoon btn-red btn-sm" id="btn-reset-progress" type="button">Reset Semua Progres & Bintang</button>
+          <button class="btn-cartoon btn-red btn-sm" id="btn-reset-progress" type="button">Reset Semua Progres, Rapor &amp; Bintang</button>
         </div>
       </div>
     </section>
 
-    <!-- SCREEN 9: HUB MULTIPLAYER (LOKAL 2-4 PEMAIN & ONLINE ROOM P2P) -->
+    <!-- SCREEN 9: HUB MULTIPLAYER (30 JUZ) -->
     <section class="screen" id="screen-mp-hub">
       <div class="screen-header">
         <button class="btn-cartoon btn-white btn-sm" id="btn-mp-back" type="button">⬅️ Menu</button>
         <div class="screen-title-wrap">
-          <h2 class="screen-title">👥 Mode Multiplayer</h2>
-          <p class="screen-sub">Adu cepat & teliti sambung ayat bersama teman, saudara, atau satu kelas!</p>
+          <h2 class="screen-title">👥 Mode Multiplayer 30 Juz</h2>
+          <p class="screen-sub">Adu cepat &amp; teliti sambung ayat bersama teman, keluarga, kelas, atau tim lomba MHQ!</p>
         </div>
       </div>
 
-      <!-- Tab Pilihan Jenis Multiplayer -->
       <div class="mp-mode-tabs">
         <button class="mp-tab active" id="tab-mp-local" type="button">
           <span class="mp-tab-ico">🎮</span>
@@ -578,7 +867,7 @@
         </button>
       </div>
 
-      <!-- PANEL A: DUEL 1 PERANGKAT (2-4 PEMAIN) -->
+      <!-- PANEL A: DUEL 1 PERANGKAT -->
       <div class="mp-panel cartoon-card" id="panel-mp-local">
         <div class="mp-section-block">
           <label class="mp-label">1. Jumlah Pemain / Tim</label>
@@ -590,13 +879,13 @@
         </div>
 
         <div class="mp-section-block">
-          <label class="mp-label">2. Nama & Avatar Pemain</label>
+          <label class="mp-label">2. Nama &amp; Avatar Pemain</label>
           <div class="mp-players-form" id="mp-local-players-form"></div>
         </div>
 
         <div class="mp-section-block mp-select-grid">
           <div>
-            <label class="mp-label" for="mp-local-surah">3. Pilih Surah Juz 30</label>
+            <label class="mp-label" for="mp-local-surah">3. Pilih Paket Juz / Surah (1–30 Juz)</label>
             <select id="mp-local-surah" class="mp-select"></select>
           </div>
           <div>
@@ -604,7 +893,7 @@
             <select id="mp-local-level" class="mp-select">
               <option value="mudah">🌱 Mudah (3–4 potongan • 90d/soal)</option>
               <option value="lumayan">🌟 Lumayan (5–6 potongan • 60d/soal)</option>
-              <option value="sulit_banget">🔥 Sulit Banget (7–10 potongan • 40d/soal)</option>
+              <option value="sulit_banget">🔥 Sulit Banget (7–10 potongan • 45d/soal)</option>
             </select>
           </div>
         </div>
@@ -615,19 +904,18 @@
         </button>
       </div>
 
-      <!-- PANEL B: DUEL ONLINE ROOM (WEBRTC PEER-TO-PEER, TANPA SERVER) -->
+      <!-- PANEL B: DUEL ONLINE ROOM (P2P) -->
       <div class="mp-panel cartoon-card" id="panel-mp-online" hidden>
-        <!-- Tampilan Awal Online (Pilih Buat / Gabung Room) -->
         <div id="mp-online-entry">
           <div class="mp-online-info">
-            ✨ <strong>Main bareng beda HP / laptop!</strong> Cukup buat Room untuk dapat kode 5 huruf, bagikan ke teman (maks. 4 pemain), lalu susun ayat yang sama secara bersamaan!
+            ✨ <strong>Main bareng beda HP / laptop lintas 30 Juz!</strong> Buat Room untuk dapat kode 5 huruf, bagikan ke teman (maks. 4 pemain), lalu adu cepat &amp; tepat secara bersamaan!
           </div>
 
           <div class="mp-online-grid">
             <div class="mp-online-box box-host">
               <div class="mp-box-emoji">🏠</div>
               <h3>Buat Room Baru</h3>
-              <p>Kamu jadi Host, memilih Surah &amp; Level, lalu mengundang teman dengan kode.</p>
+              <p>Kamu jadi Host, memilih Juz/Surah &amp; Level, lalu mengundang teman dengan kode.</p>
               <button class="btn-cartoon btn-green btn-lg full-width" id="btn-mp-create-room" type="button">🏠 Buat Room</button>
             </div>
 
@@ -641,7 +929,6 @@
           </div>
         </div>
 
-        <!-- Tampilan Lobi Online (Setelah Buat / Gabung Room) -->
         <div id="mp-online-lobby" hidden>
           <div class="lobby-code-banner">
             <div>
@@ -661,10 +948,9 @@
             <div class="lobby-players-list" id="lobby-players-list"></div>
           </div>
 
-          <!-- Pengaturan Pertandingan (Hanya Host yang bisa mengubah) -->
           <div class="mp-section-block mp-select-grid" id="lobby-host-controls">
             <div>
-              <label class="mp-label" for="mp-online-surah">Surah Pertandingan</label>
+              <label class="mp-label" for="mp-online-surah">Paket Juz / Surah Pertandingan</label>
               <select id="mp-online-surah" class="mp-select"></select>
             </div>
             <div>
@@ -672,13 +958,13 @@
               <select id="mp-online-level" class="mp-select">
                 <option value="mudah">🌱 Mudah (90d/soal)</option>
                 <option value="lumayan">🌟 Lumayan (60d/soal)</option>
-                <option value="sulit_banget">🔥 Sulit Banget (40d/soal)</option>
+                <option value="sulit_banget">🔥 Sulit Banget (45d/soal)</option>
               </select>
             </div>
           </div>
 
           <div class="lobby-guest-wait" id="lobby-guest-wait" hidden>
-            ⏳ Menunggu Host memilih surah dan menekan <strong>Mulai Pertandingan</strong>...
+            ⏳ Menunggu Host memilih materi dan menekan <strong>Mulai Pertandingan</strong>...
             <div class="lobby-match-preview" id="lobby-match-preview"></div>
           </div>
 
@@ -690,7 +976,7 @@
       </div>
     </section>
 
-    <!-- SCREEN 10: TRANSISI GILIRAN (KHUSUS DUEL 1 PERANGKAT) -->
+    <!-- SCREEN 10: TRANSISI GILIRAN (DUEL 1 PERANGKAT) -->
     <section class="screen" id="screen-mp-turn">
       <div class="turn-card cartoon-card">
         <span class="badge-pill badge-sky" id="turn-badge">Giliran 1 dari 2</span>
@@ -732,14 +1018,16 @@
       <span>✨ Created By <a href="https://santridev.com" target="_blank" rel="noopener noreferrer">Santridev.com</a></span>
       <span class="footer-sep" aria-hidden="true">•</span>
       <span class="footer-license">🎓 Gratis untuk Pendidikan</span>
+      <span class="footer-sep" aria-hidden="true">•</span>
+      <span class="footer-visitor" id="footer-visitor-badge" title="Deduplikasi IP: 1 IP dihitung 1 Pengunjung Unik">👁️ <strong id="footer-visitor-count">...</strong> Pengunjung Unik <small id="footer-visitor-sub"></small></span>
     </div>
   </footer>
 
-  <!-- MODAL: BENAR / AYAT UTUH (UMAN BALIK EDUKATIF) -->
+  <!-- MODAL: BENAR / AYAT UTUH -->
   <div class="modal-backdrop" id="modal-correct" hidden>
     <div class="modal-card cartoon-card correct-modal-card">
       <div class="confetti-strip" aria-hidden="true">🎉 🌟 ✨ 🎊</div>
-      <div class="modal-emoji">😄</div>
+      <div class="modal-emoji" id="correct-modal-emoji">😄</div>
       <h3 class="modal-title" id="correct-modal-title">Benar! MasyaAllah!</h3>
       <div class="modal-score-pill" id="correct-score-gain">+120 Poin</div>
 
@@ -756,18 +1044,20 @@
     </div>
   </div>
 
-  <!-- MODAL: UBAH NAMA PEMAIN & AVATAR (OPSIONAL, TANPA LOGIN) -->
+  <!-- MODAL: UBAH NAMA PEMAIN & AVATAR -->
   <div class="modal-backdrop" id="modal-player" hidden>
     <div class="modal-card cartoon-card">
-      <h3 class="modal-title">👋 Halo! Siapa Namamu?</h3>
-      <p class="modal-sub">Nama ini hanya untuk sapaan dan Papan Juara di perangkat ini (tanpa login).</p>
+      <h3 class="modal-title">👋 Profil Pemain</h3>
+      <p class="modal-sub">Nama ini hanya untuk sapaan, Rapor Tahfidz, dan Papan Juara di perangkat ini (tanpa login).</p>
 
       <div class="avatar-picker" id="avatar-picker">
         <button type="button" class="avatar-opt active" data-avatar="🧒">🧒</button>
         <button type="button" class="avatar-opt" data-avatar="👧">👧</button>
         <button type="button" class="avatar-opt" data-avatar="👦">👦</button>
         <button type="button" class="avatar-opt" data-avatar="🧕">🧕</button>
+        <button type="button" class="avatar-opt" data-avatar="🎓">🎓</button>
         <button type="button" class="avatar-opt" data-avatar="🕌">🕌</button>
+        <button type="button" class="avatar-opt" data-avatar="📖">📖</button>
         <button type="button" class="avatar-opt" data-avatar="🌟">🌟</button>
       </div>
 
@@ -780,35 +1070,35 @@
     </div>
   </div>
 
-  <!-- MODAL: CARA BERMAIN (ONBOARDING SINGKAT) -->
+  <!-- MODAL: CARA BERMAIN & STANDAR PENILAIAN TAHFIDZ -->
   <div class="modal-backdrop" id="modal-howto" hidden>
     <div class="modal-card cartoon-card howto-card">
-      <h3 class="modal-title">💡 Cara Bermain SambungAyat</h3>
+      <h3 class="modal-title">💡 Panduan Bermain &amp; Predikat Tahfidz</h3>
       <div class="howto-steps">
         <div class="howto-step">
           <span class="step-num step-1">1</span>
           <div>
-            <strong>Pilih Surah & Level</strong>
-            <p>Pilih salah satu dari 37 surah Juz 30 dan tingkat kesulitan: <em>Mudah</em>, <em>Lumayan</em>, atau <em>Sulit Banget</em>.</p>
+            <strong>Pilih Jalur Target atau 1–30 Juz</strong>
+            <p>Mulai dari <em>Dasar (An-Nas–At-Tin)</em>, <em>Menengah (Juz 30, 29, 5–20 Juz)</em>, hingga <em>Tuntas/Hafizh 30 Juz</em> sesuai usia &amp; targetmu.</p>
           </div>
         </div>
         <div class="howto-step">
           <span class="step-num step-2">2</span>
           <div>
-            <strong>Susun dari Kanan ke Kiri (RTL)</strong>
-            <p><strong>Seret (drag)</strong> atau cukup <strong>ketuk (tap)</strong> potongan ayat ke slot bernomor <strong>1, 2, 3... dari kanan ke kiri</strong>.</p>
+            <strong>Susun RTL atau Sambung Ayat MHQ</strong>
+            <p>Pada <em>Puzzle</em>, seret atau ketuk potongan dari <strong>kanan ke kiri</strong>. Pada <em>Ujian Tasmi'</em>, tersedia juga soal <strong>Sambung Ayat Berikutnya</strong>.</p>
           </div>
         </div>
         <div class="howto-step">
           <span class="step-num step-3">3</span>
           <div>
-            <strong>Dengar Murottal & Raih 3 Bintang</strong>
-            <p>Gunakan audio <em>Syaikh Mishary Alafasy</em> atau tombol <em>Petunjuk</em> jika butuh bantuan, lalu tekan <strong>Periksa Jawaban</strong>!</p>
+            <strong>Raih Predikat Mumtaz &amp; Jaga Muraja'ah</strong>
+            <p>Penilaian 0–100 meliputi <strong>Mumtaz (90–100)</strong>, <strong>Jayyid Jiddan (80–89)</strong>, <strong>Jayyid (70–79)</strong>, <strong>Maqbul/Hasbuk (60–69)</strong>, dan <strong>Naqish (50–59)</strong>. Ayat lemah otomatis masuk <em>Muraja'ah Pintar</em>.</p>
           </div>
         </div>
       </div>
       <div class="modal-actions">
-        <button class="btn-cartoon btn-green btn-lg full-width" id="btn-howto-close" type="button">Siap Bermain! 🚀</button>
+        <button class="btn-cartoon btn-green btn-lg full-width" id="btn-howto-close" type="button">Siap Mulai! 🚀</button>
       </div>
     </div>
   </div>
@@ -816,7 +1106,7 @@
   <!-- Toast Notifikasi Ringan -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Elemen Drag Ghost untuk Pointer Drag Smooth di HP & Desktop -->
+  <!-- Elemen Drag Ghost -->
   <div class="drag-ghost arabic-text" id="drag-ghost" dir="rtl" lang="ar" hidden></div>
 
   <script type="module" src="./js/app.js"></script>

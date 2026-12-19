@@ -1,11 +1,12 @@
 /**
  * multiplayerManager.js
- * Mengelola dua mode Multiplayer untuk SambungAyat (100% Web Native, siap GitHub Pages tanpa backend):
- * 1. Duel 1 Perangkat (Pass & Play / Lomba Kelas): 2–4 pemain bergiliran dengan soal adil.
+ * Mengelola dua mode Multiplayer untuk SambungAyat 30 Juz (100% Web Native, siap GitHub Pages):
+ * 1. Duel 1 Perangkat (Pass & Play / Lomba Kelas / MHQ): 2–4 pemain bergiliran dengan soal adil.
  * 2. Duel Online (Room Kode): Peer-to-Peer WebRTC via PeerJS, main serentak beda HP/laptop.
+ * Mendukung pemilihan Surah (1–114) maupun Paket Juz/Lomba (Juz 1–30, 5/10/30 Juz) + Predikat Tahfidz.
  */
 
-const ROOM_PREFIX = 'sambungayat-v1-';
+const ROOM_PREFIX = 'sambungayat-v2-';
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
 export function generateRoomCode(len = 5) {
@@ -19,18 +20,16 @@ export function generateRoomCode(len = 5) {
 export function sortMultiplayerRankings(players) {
   return [...players].sort((a, b) => {
     if (b.score !== a.score) return b.score - a.score;
+    if ((b.nilai || 0) !== (a.nilai || 0)) return (b.nilai || 0) - (a.nilai || 0);
     if ((b.stars || 0) !== (a.stars || 0)) return (b.stars || 0) - (a.stars || 0);
-    if ((b.accuracy || 0) !== (a.accuracy || 0)) return (b.accuracy || 0) - (a.accuracy || 0);
     return (a.durationSec || 9999) - (b.durationSec || 9999);
   });
 }
 
-/**
- * Buat state pertandingan Multiplayer Lokal (1 Perangkat, 2-4 Pemain)
- */
-export function createLocalMatch({ players, surah, levelKey, questions }) {
+export function createLocalMatch({ players, scopeTitle, surah = null, levelKey, questions }) {
   return {
     type: 'local',
+    scopeTitle: scopeTitle || (surah ? `QS. ${surah.nama_latin}` : 'Duel 30 Juz'),
     surah,
     levelKey,
     questions,
@@ -40,6 +39,8 @@ export function createLocalMatch({ players, surah, levelKey, questions }) {
       name: p.name || `Pemain ${idx + 1}`,
       avatar: p.avatar || '🧒',
       score: 0,
+      nilai: 0,
+      gradeLabel: '',
       stars: 0,
       accuracy: 0,
       durationSec: 0,
@@ -50,19 +51,17 @@ export function createLocalMatch({ players, surah, levelKey, questions }) {
   };
 }
 
-/**
- * Pengelola Room Online Peer-to-Peer berbasis WebRTC (PeerJS)
- */
 export class OnlineRoomManager {
   constructor() {
     this.peer = null;
     this.isHost = false;
     this.roomCode = '';
     this.myId = '';
-    this.hostConn = null; // untuk guest
-    this.guestConns = new Map(); // untuk host: peerId -> DataConnection
+    this.hostConn = null;
+    this.guestConns = new Map();
     this.players = [];
-    this.surahNum = 112;
+    this.scopeKey = 'surah:112';
+    this.scopeTitle = 'QS. Al-Ikhlas';
     this.levelKey = 'mudah';
     this.inMatch = false;
     this.callbacks = {};
@@ -84,14 +83,15 @@ export class OnlineRoomManager {
     }
   }
 
-  createRoom({ playerName, playerAvatar, surahNum, levelKey }) {
+  createRoom({ playerName, playerAvatar, scopeKey, scopeTitle, levelKey }) {
     this.destroy();
     this._ensurePeerLib();
 
     this.isHost = true;
     this.roomCode = generateRoomCode(5);
-    this.surahNum = surahNum;
-    this.levelKey = levelKey;
+    this.scopeKey = scopeKey || 'surah:112';
+    this.scopeTitle = scopeTitle || 'QS. Al-Ikhlas';
+    this.levelKey = levelKey || 'mudah';
     this.inMatch = false;
 
     const peerId = `${ROOM_PREFIX}${this.roomCode}`;
@@ -109,6 +109,8 @@ export class OnlineRoomManager {
           avatar: playerAvatar || '🧒',
           isHost: true,
           score: 0,
+          nilai: 0,
+          gradeLabel: '',
           stars: 0,
           accuracy: 0,
           durationSec: 0,
@@ -233,6 +235,8 @@ export class OnlineRoomManager {
           avatar: msg.avatar || '👦',
           isHost: false,
           score: 0,
+          nilai: 0,
+          gradeLabel: '',
           stars: 0,
           accuracy: 0,
           durationSec: 0,
@@ -246,6 +250,8 @@ export class OnlineRoomManager {
       const target = this.players.find((p) => p.id === conn.peer);
       if (target) {
         target.score = Number(msg.score) || 0;
+        target.nilai = Number(msg.nilai) || 0;
+        target.gradeLabel = msg.gradeLabel || '';
         target.currentQuestion = Number(msg.currentQuestion) || 0;
         target.totalQuestions = Number(msg.totalQuestions) || target.totalQuestions;
         target.finished = Boolean(msg.finished);
@@ -265,13 +271,15 @@ export class OnlineRoomManager {
       this.destroy();
     } else if (msg.type === 'lobby_state') {
       this.players = msg.players || [];
-      this.surahNum = msg.surahNum;
+      this.scopeKey = msg.scopeKey;
+      this.scopeTitle = msg.scopeTitle;
       this.levelKey = msg.levelKey;
       this._emit('lobbyUpdate', this._getLobbySnapshot());
     } else if (msg.type === 'match_start') {
       this.inMatch = true;
       this.players = msg.players || [];
-      this.surahNum = msg.surahNum;
+      this.scopeKey = msg.scopeKey;
+      this.scopeTitle = msg.scopeTitle;
       this.levelKey = msg.levelKey;
       this._emit('matchStart', msg);
     } else if (msg.type === 'scoreboard_update') {
@@ -285,7 +293,8 @@ export class OnlineRoomManager {
       roomCode: this.roomCode,
       isHost: this.isHost,
       players: [...this.players],
-      surahNum: this.surahNum,
+      scopeKey: this.scopeKey,
+      scopeTitle: this.scopeTitle,
       levelKey: this.levelKey
     };
   }
@@ -296,7 +305,7 @@ export class OnlineRoomManager {
         try {
           conn.send(payload);
         } catch {
-          // Abaikan koneksi yang baru saja tertutup
+          // Abaikan koneksi yang baru tertutup
         }
       }
     }
@@ -307,7 +316,8 @@ export class OnlineRoomManager {
     this._broadcast({
       type: 'lobby_state',
       players: snap.players,
-      surahNum: snap.surahNum,
+      scopeKey: snap.scopeKey,
+      scopeTitle: snap.scopeTitle,
       levelKey: snap.levelKey
     });
     this._emit('lobbyUpdate', snap);
@@ -321,22 +331,26 @@ export class OnlineRoomManager {
     this._emit('scoreboardUpdate', [...this.players]);
   }
 
-  updateMatchConfig(surahNum, levelKey) {
+  updateMatchConfig(scopeKey, scopeTitle, levelKey) {
     if (!this.isHost) return;
-    this.surahNum = surahNum;
+    this.scopeKey = scopeKey;
+    this.scopeTitle = scopeTitle;
     this.levelKey = levelKey;
     this._broadcastLobby();
   }
 
-  startOnlineMatch({ surahNum, levelKey, questions }) {
+  startOnlineMatch({ scopeKey, scopeTitle, levelKey, questions }) {
     if (!this.isHost) return;
     this.inMatch = true;
-    this.surahNum = surahNum;
+    this.scopeKey = scopeKey;
+    this.scopeTitle = scopeTitle;
     this.levelKey = levelKey;
 
     this.players = this.players.map((p) => ({
       ...p,
       score: 0,
+      nilai: 0,
+      gradeLabel: '',
       stars: 0,
       accuracy: 0,
       durationSec: 0,
@@ -347,7 +361,8 @@ export class OnlineRoomManager {
 
     const payload = {
       type: 'match_start',
-      surahNum,
+      scopeKey,
+      scopeTitle,
       levelKey,
       questions,
       players: this.players
@@ -356,11 +371,13 @@ export class OnlineRoomManager {
     this._emit('matchStart', payload);
   }
 
-  sendMyProgress({ score, currentQuestion, totalQuestions, finished, stars, accuracy, durationSec }) {
+  sendMyProgress({ score, nilai, gradeLabel, currentQuestion, totalQuestions, finished, stars, accuracy, durationSec }) {
     if (this.isHost) {
       const me = this.players.find((p) => p.id === this.myId);
       if (me) {
         me.score = score;
+        me.nilai = nilai || 0;
+        me.gradeLabel = gradeLabel || '';
         me.currentQuestion = currentQuestion;
         me.totalQuestions = totalQuestions;
         me.finished = finished;
@@ -373,6 +390,8 @@ export class OnlineRoomManager {
       this.hostConn.send({
         type: 'progress_update',
         score,
+        nilai: nilai || 0,
+        gradeLabel: gradeLabel || '',
         currentQuestion,
         totalQuestions,
         finished,
@@ -396,7 +415,7 @@ export class OnlineRoomManager {
       for (const conn of this.guestConns.values()) conn.close();
       if (this.peer) this.peer.destroy();
     } catch {
-      // Abaikan error saat cleanup
+      // Abaikan error cleanup
     }
     this.peer = null;
     this.hostConn = null;
